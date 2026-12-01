@@ -1,0 +1,140 @@
+<div class="store">
+
+  <header class="header">
+
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>ShopSphere</span>
+    </div>
+
+    <div class="header-subtitle">
+      Smart Shopping Powered by AI
+    </div>
+
+    <div class="header-actions">
+      <span class="cart-label">🛒 Cart</span>
+    </div>
+
+  </header>
+
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">WELCOME TO SHOPSPHERE</span>
+
+      <h1>
+        Discover products you'll love.
+      </h1>
+
+      <p>
+        Explore our collection of electronics and smart devices.
+        Personalized recommendations are coming next.
+      </p>
+
+      <a href="#products" class="hero-button">
+        Explore Products
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <main id="products" class="main-content">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="eyebrow">OUR COLLECTION</span>
+        <h2>Explore Products</h2>
+        <p>Discover products from our catalog.</p>
+      </div>
+
+      <div class="product-count">
+        {{ products.length }} products
+      </div>
+
+    </div>
+
+
+    @if (loading) {
+    <div class="message">
+      Loading products from Spring Boot...
+    </div>
+    }
+
+
+    @if (errorMessage) {
+    <div class="message error">
+      {{ errorMessage }}
+    </div>
+    }
+
+
+    <div class="product-grid">
+
+      @for (product of products; track product.id) {
+
+      <article class="product-card">
+
+        <div class="product-image-placeholder">
+          <img
+            [src]="getProductImage(product)"
+            [alt]="product.name"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="product-details">
+
+            <span class="product-id">
+              PRODUCT #{{ product.id }}
+            </span>
+
+          <h3>{{ product.name }}</h3>
+
+          <p class="description">
+            {{ product.description }}
+          </p>
+
+          <div class="product-footer">
+
+            <div>
+              <div class="price">
+                {{ product.price | currency:'USD' }}
+              </div>
+
+              <span class="stock"
+                    [class.out-of-stock]="product.stockQuantity === 0">
+                  {{ product.stockQuantity > 0
+                      ? product.stockQuantity + ' in stock'
+                      : 'Out of stock' }}
+                </span>
+            </div>
+
+            <button
+              class="add-button"
+              [disabled]="product.stockQuantity === 0">
+              Add +
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      }
+
+    </div>
+
+  </main>
+
+  <footer>
+    ShopSphere · E-Commerce Order Processing System
+    <span>Angular + Spring Boot + Kafka + pgvector</span>
+  </footer>
+
+</div>

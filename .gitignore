@@ -31,3 +31,21 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Angular dependencies and build output
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Java build output
+target/
+
+# Environment and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# IntelliJ
+.idea/
+*.iml
