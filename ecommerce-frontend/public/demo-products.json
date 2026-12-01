@@ -1,0 +1,1082 @@
+[
+  {
+    "sku": "DEMO-001",
+    "name": "Essential Wireless Headphones",
+    "description": "Essential Wireless Headphones for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "19.99",
+    "stockQuantity": 19,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-002",
+    "name": "Plus Noise Cancelling Headphones",
+    "description": "Plus Noise Cancelling Headphones for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "37.99",
+    "stockQuantity": 26,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-003",
+    "name": "Pro Bluetooth Speaker",
+    "description": "Pro Bluetooth Speaker for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "55.99",
+    "stockQuantity": 33,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-004",
+    "name": "Elite Studio Headphones",
+    "description": "Elite Studio Headphones for audio, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "73.99",
+    "stockQuantity": 40,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-005",
+    "name": "Essential Wireless Earbuds",
+    "description": "Essential Wireless Earbuds for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "91.99",
+    "stockQuantity": 47,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-006",
+    "name": "Plus Soundbar",
+    "description": "Plus Soundbar for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "40.99",
+    "stockQuantity": 54,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-007",
+    "name": "Pro Portable Speaker",
+    "description": "Pro Portable Speaker for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "58.99",
+    "stockQuantity": 12,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-008",
+    "name": "Elite USB Microphone",
+    "description": "Elite USB Microphone for audio, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "76.99",
+    "stockQuantity": 19,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-009",
+    "name": "Essential Gaming Headset",
+    "description": "Essential Gaming Headset for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "94.99",
+    "stockQuantity": 26,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-010",
+    "name": "Plus Hi-Fi Earbuds",
+    "description": "Plus Hi-Fi Earbuds for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "112.99",
+    "stockQuantity": 33,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-011",
+    "name": "Pro Conference Speaker",
+    "description": "Pro Conference Speaker for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "61.99",
+    "stockQuantity": 40,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-012",
+    "name": "Elite Sports Earbuds",
+    "description": "Elite Sports Earbuds for audio, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "79.99",
+    "stockQuantity": 47,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-013",
+    "name": "Essential Desktop Speakers",
+    "description": "Essential Desktop Speakers for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "97.99",
+    "stockQuantity": 54,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-014",
+    "name": "Plus Podcast Microphone",
+    "description": "Plus Podcast Microphone for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "115.99",
+    "stockQuantity": 12,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-015",
+    "name": "Pro Over-Ear Headphones",
+    "description": "Pro Over-Ear Headphones for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",
+    "price": "133.99",
+    "stockQuantity": 19,
+    "category": "Audio",
+    "imageUrl": "/assets/01-audio.svg"
+  },
+  {
+    "sku": "DEMO-016",
+    "name": "Essential Ultrabook Laptop",
+    "description": "Essential Ultrabook Laptop for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "31.99",
+    "stockQuantity": 26,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-017",
+    "name": "Plus Gaming Laptop",
+    "description": "Plus Gaming Laptop for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "49.99",
+    "stockQuantity": 33,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-018",
+    "name": "Pro Student Laptop",
+    "description": "Pro Student Laptop for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "67.99",
+    "stockQuantity": 40,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-019",
+    "name": "Elite Business Laptop",
+    "description": "Elite Business Laptop for laptops & tablets, featuring all-day productivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "85.99",
+    "stockQuantity": 47,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-020",
+    "name": "Essential Convertible Laptop",
+    "description": "Essential Convertible Laptop for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "103.99",
+    "stockQuantity": 54,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-021",
+    "name": "Plus Android Tablet",
+    "description": "Plus Android Tablet for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "52.99",
+    "stockQuantity": 12,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-022",
+    "name": "Pro Drawing Tablet",
+    "description": "Pro Drawing Tablet for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "70.99",
+    "stockQuantity": 19,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-023",
+    "name": "Elite Compact Tablet",
+    "description": "Elite Compact Tablet for laptops & tablets, featuring all-day productivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "88.99",
+    "stockQuantity": 26,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-024",
+    "name": "Essential Laptop Dock",
+    "description": "Essential Laptop Dock for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "106.99",
+    "stockQuantity": 33,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-025",
+    "name": "Plus Laptop Stand",
+    "description": "Plus Laptop Stand for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "124.99",
+    "stockQuantity": 40,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-026",
+    "name": "Pro USB-C Hub",
+    "description": "Pro USB-C Hub for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "73.99",
+    "stockQuantity": 47,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-027",
+    "name": "Elite Portable Monitor",
+    "description": "Elite Portable Monitor for laptops & tablets, featuring all-day productivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "91.99",
+    "stockQuantity": 54,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-028",
+    "name": "Essential Tablet Keyboard",
+    "description": "Essential Tablet Keyboard for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "109.99",
+    "stockQuantity": 12,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-029",
+    "name": "Plus Laptop Sleeve",
+    "description": "Plus Laptop Sleeve for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "127.99",
+    "stockQuantity": 19,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-030",
+    "name": "Pro Laptop Charger",
+    "description": "Pro Laptop Charger for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",
+    "price": "145.99",
+    "stockQuantity": 26,
+    "category": "Laptops & Tablets",
+    "imageUrl": "/assets/02-laptops-tablets.svg"
+  },
+  {
+    "sku": "DEMO-031",
+    "name": "Essential Mechanical Keyboard",
+    "description": "Essential Mechanical Keyboard for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "43.99",
+    "stockQuantity": 33,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-032",
+    "name": "Plus Ergonomic Mouse",
+    "description": "Plus Ergonomic Mouse for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "61.99",
+    "stockQuantity": 40,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-033",
+    "name": "Pro Wireless Mouse",
+    "description": "Pro Wireless Mouse for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "79.99",
+    "stockQuantity": 47,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-034",
+    "name": "Elite Gaming Mouse",
+    "description": "Elite Gaming Mouse for keyboards & mice, featuring durable construction and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "97.99",
+    "stockQuantity": 54,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-035",
+    "name": "Essential Compact Keyboard",
+    "description": "Essential Compact Keyboard for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "115.99",
+    "stockQuantity": 12,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-036",
+    "name": "Plus RGB Keyboard",
+    "description": "Plus RGB Keyboard for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "64.99",
+    "stockQuantity": 19,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-037",
+    "name": "Pro Vertical Mouse",
+    "description": "Pro Vertical Mouse for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "82.99",
+    "stockQuantity": 26,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-038",
+    "name": "Elite Keyboard Mouse Combo",
+    "description": "Elite Keyboard Mouse Combo for keyboards & mice, featuring durable construction and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "100.99",
+    "stockQuantity": 33,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-039",
+    "name": "Essential Trackball Mouse",
+    "description": "Essential Trackball Mouse for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "118.99",
+    "stockQuantity": 40,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-040",
+    "name": "Plus Low Profile Keyboard",
+    "description": "Plus Low Profile Keyboard for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "136.99",
+    "stockQuantity": 47,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-041",
+    "name": "Pro Bluetooth Keyboard",
+    "description": "Pro Bluetooth Keyboard for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "85.99",
+    "stockQuantity": 54,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-042",
+    "name": "Elite Silent Mouse",
+    "description": "Elite Silent Mouse for keyboards & mice, featuring durable construction and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "103.99",
+    "stockQuantity": 12,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-043",
+    "name": "Essential Numeric Keypad",
+    "description": "Essential Numeric Keypad for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "121.99",
+    "stockQuantity": 19,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-044",
+    "name": "Plus Gaming Mouse Pad",
+    "description": "Plus Gaming Mouse Pad for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "139.99",
+    "stockQuantity": 26,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-045",
+    "name": "Pro Keyboard Wrist Rest",
+    "description": "Pro Keyboard Wrist Rest for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",
+    "price": "157.99",
+    "stockQuantity": 33,
+    "category": "Keyboards & Mice",
+    "imageUrl": "/assets/03-keyboards-mice.svg"
+  },
+  {
+    "sku": "DEMO-046",
+    "name": "Essential Smartphone",
+    "description": "Essential Smartphone for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "55.99",
+    "stockQuantity": 40,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-047",
+    "name": "Plus Phone Case",
+    "description": "Plus Phone Case for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "73.99",
+    "stockQuantity": 47,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-048",
+    "name": "Pro Wireless Charger",
+    "description": "Pro Wireless Charger for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "91.99",
+    "stockQuantity": 54,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-049",
+    "name": "Elite Power Bank",
+    "description": "Elite Power Bank for phones & accessories, featuring universal compatibility and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "109.99",
+    "stockQuantity": 12,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-050",
+    "name": "Essential Fast Charger",
+    "description": "Essential Fast Charger for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "127.99",
+    "stockQuantity": 19,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-051",
+    "name": "Plus Magnetic Phone Mount",
+    "description": "Plus Magnetic Phone Mount for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "76.99",
+    "stockQuantity": 26,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-052",
+    "name": "Pro USB-C Cable",
+    "description": "Pro USB-C Cable for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "94.99",
+    "stockQuantity": 33,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-053",
+    "name": "Elite Screen Protector",
+    "description": "Elite Screen Protector for phones & accessories, featuring universal compatibility and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "112.99",
+    "stockQuantity": 40,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-054",
+    "name": "Essential Phone Tripod",
+    "description": "Essential Phone Tripod for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "130.99",
+    "stockQuantity": 47,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-055",
+    "name": "Plus Charging Station",
+    "description": "Plus Charging Station for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "148.99",
+    "stockQuantity": 54,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-056",
+    "name": "Pro Car Charger",
+    "description": "Pro Car Charger for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "97.99",
+    "stockQuantity": 12,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-057",
+    "name": "Elite Phone Grip",
+    "description": "Elite Phone Grip for phones & accessories, featuring universal compatibility and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "115.99",
+    "stockQuantity": 19,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-058",
+    "name": "Essential Bluetooth Tracker",
+    "description": "Essential Bluetooth Tracker for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "133.99",
+    "stockQuantity": 26,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-059",
+    "name": "Plus Selfie Stick",
+    "description": "Plus Selfie Stick for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "151.99",
+    "stockQuantity": 33,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-060",
+    "name": "Pro Phone Camera Lens",
+    "description": "Pro Phone Camera Lens for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",
+    "price": "169.99",
+    "stockQuantity": 40,
+    "category": "Phones & Accessories",
+    "imageUrl": "/assets/04-phones-accessories.svg"
+  },
+  {
+    "sku": "DEMO-061",
+    "name": "Essential Mirrorless Camera",
+    "description": "Essential Mirrorless Camera for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "19.99",
+    "stockQuantity": 47,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-062",
+    "name": "Plus Action Camera",
+    "description": "Plus Action Camera for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "37.99",
+    "stockQuantity": 54,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-063",
+    "name": "Pro Instant Camera",
+    "description": "Pro Instant Camera for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "55.99",
+    "stockQuantity": 12,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-064",
+    "name": "Elite Digital Camera",
+    "description": "Elite Digital Camera for cameras, featuring easy setup and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "73.99",
+    "stockQuantity": 19,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-065",
+    "name": "Essential Webcam",
+    "description": "Essential Webcam for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "91.99",
+    "stockQuantity": 26,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-066",
+    "name": "Plus Camera Lens",
+    "description": "Plus Camera Lens for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "40.99",
+    "stockQuantity": 33,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-067",
+    "name": "Pro Camera Tripod",
+    "description": "Pro Camera Tripod for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "58.99",
+    "stockQuantity": 40,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-068",
+    "name": "Elite Ring Light",
+    "description": "Elite Ring Light for cameras, featuring easy setup and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "76.99",
+    "stockQuantity": 47,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-069",
+    "name": "Essential Camera Bag",
+    "description": "Essential Camera Bag for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "94.99",
+    "stockQuantity": 54,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-070",
+    "name": "Plus Memory Card",
+    "description": "Plus Memory Card for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "112.99",
+    "stockQuantity": 12,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-071",
+    "name": "Pro Camera Stabilizer",
+    "description": "Pro Camera Stabilizer for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "61.99",
+    "stockQuantity": 19,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-072",
+    "name": "Elite Camera Flash",
+    "description": "Elite Camera Flash for cameras, featuring easy setup and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "79.99",
+    "stockQuantity": 26,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-073",
+    "name": "Essential Video Light",
+    "description": "Essential Video Light for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "97.99",
+    "stockQuantity": 33,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-074",
+    "name": "Plus Camera Battery",
+    "description": "Plus Camera Battery for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "115.99",
+    "stockQuantity": 40,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-075",
+    "name": "Pro Lens Filter",
+    "description": "Pro Lens Filter for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",
+    "price": "133.99",
+    "stockQuantity": 47,
+    "category": "Cameras",
+    "imageUrl": "/assets/05-cameras.svg"
+  },
+  {
+    "sku": "DEMO-076",
+    "name": "Essential Gaming Controller",
+    "description": "Essential Gaming Controller for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "31.99",
+    "stockQuantity": 54,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-077",
+    "name": "Plus Gaming Monitor",
+    "description": "Plus Gaming Monitor for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "49.99",
+    "stockQuantity": 12,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-078",
+    "name": "Pro Gaming Keyboard",
+    "description": "Pro Gaming Keyboard for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "67.99",
+    "stockQuantity": 19,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-079",
+    "name": "Elite Gaming Mouse",
+    "description": "Elite Gaming Mouse for gaming, featuring comfortable sessions and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "85.99",
+    "stockQuantity": 26,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-080",
+    "name": "Essential Gaming Chair",
+    "description": "Essential Gaming Chair for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "103.99",
+    "stockQuantity": 33,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-081",
+    "name": "Plus Gaming Headset",
+    "description": "Plus Gaming Headset for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "52.99",
+    "stockQuantity": 40,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-082",
+    "name": "Pro RGB Desk Light",
+    "description": "Pro RGB Desk Light for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "70.99",
+    "stockQuantity": 47,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-083",
+    "name": "Elite Console Dock",
+    "description": "Elite Console Dock for gaming, featuring comfortable sessions and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "88.99",
+    "stockQuantity": 54,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-084",
+    "name": "Essential Controller Charging Stand",
+    "description": "Essential Controller Charging Stand for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "106.99",
+    "stockQuantity": 12,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-085",
+    "name": "Plus Gaming Desk Mat",
+    "description": "Plus Gaming Desk Mat for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "124.99",
+    "stockQuantity": 19,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-086",
+    "name": "Pro Streaming Capture Card",
+    "description": "Pro Streaming Capture Card for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "73.99",
+    "stockQuantity": 26,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-087",
+    "name": "Elite Gaming Microphone",
+    "description": "Elite Gaming Microphone for gaming, featuring comfortable sessions and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "91.99",
+    "stockQuantity": 33,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-088",
+    "name": "Essential VR Headset Strap",
+    "description": "Essential VR Headset Strap for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "109.99",
+    "stockQuantity": 40,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-089",
+    "name": "Plus Console Storage Case",
+    "description": "Plus Console Storage Case for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "127.99",
+    "stockQuantity": 47,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-090",
+    "name": "Pro Gaming Speaker",
+    "description": "Pro Gaming Speaker for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",
+    "price": "145.99",
+    "stockQuantity": 54,
+    "category": "Gaming",
+    "imageUrl": "/assets/06-gaming.svg"
+  },
+  {
+    "sku": "DEMO-091",
+    "name": "Essential Smart Bulb",
+    "description": "Essential Smart Bulb for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "43.99",
+    "stockQuantity": 12,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-092",
+    "name": "Plus Smart Plug",
+    "description": "Plus Smart Plug for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "61.99",
+    "stockQuantity": 19,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-093",
+    "name": "Pro Security Camera",
+    "description": "Pro Security Camera for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "79.99",
+    "stockQuantity": 26,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-094",
+    "name": "Elite Smart Doorbell",
+    "description": "Elite Smart Doorbell for smart home, featuring energy efficiency and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "97.99",
+    "stockQuantity": 33,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-095",
+    "name": "Essential Smart Thermostat",
+    "description": "Essential Smart Thermostat for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "115.99",
+    "stockQuantity": 40,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-096",
+    "name": "Plus Wi-Fi Router",
+    "description": "Plus Wi-Fi Router for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "64.99",
+    "stockQuantity": 47,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-097",
+    "name": "Pro Smart Speaker",
+    "description": "Pro Smart Speaker for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "82.99",
+    "stockQuantity": 54,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-098",
+    "name": "Elite Smart Light Strip",
+    "description": "Elite Smart Light Strip for smart home, featuring energy efficiency and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "100.99",
+    "stockQuantity": 12,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-099",
+    "name": "Essential Smart Sensor",
+    "description": "Essential Smart Sensor for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "118.99",
+    "stockQuantity": 19,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-100",
+    "name": "Plus Smart Lock",
+    "description": "Plus Smart Lock for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "136.99",
+    "stockQuantity": 26,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-101",
+    "name": "Pro Robot Vacuum",
+    "description": "Pro Robot Vacuum for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "85.99",
+    "stockQuantity": 33,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-102",
+    "name": "Elite Smart Display",
+    "description": "Elite Smart Display for smart home, featuring energy efficiency and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "103.99",
+    "stockQuantity": 40,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-103",
+    "name": "Essential Smart Switch",
+    "description": "Essential Smart Switch for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "121.99",
+    "stockQuantity": 47,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-104",
+    "name": "Plus Home Hub",
+    "description": "Plus Home Hub for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "139.99",
+    "stockQuantity": 54,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-105",
+    "name": "Pro Air Quality Monitor",
+    "description": "Pro Air Quality Monitor for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",
+    "price": "157.99",
+    "stockQuantity": 12,
+    "category": "Smart Home",
+    "imageUrl": "/assets/07-smart-home.svg"
+  },
+  {
+    "sku": "DEMO-106",
+    "name": "Essential Fitness Tracker",
+    "description": "Essential Fitness Tracker for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "55.99",
+    "stockQuantity": 19,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-107",
+    "name": "Plus Smartwatch",
+    "description": "Plus Smartwatch for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "73.99",
+    "stockQuantity": 26,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-108",
+    "name": "Pro Running Earbuds",
+    "description": "Pro Running Earbuds for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "91.99",
+    "stockQuantity": 33,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-109",
+    "name": "Elite Heart Rate Monitor",
+    "description": "Elite Heart Rate Monitor for fitness & wearables, featuring everyday wellness and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "109.99",
+    "stockQuantity": 40,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-110",
+    "name": "Essential Smart Scale",
+    "description": "Essential Smart Scale for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "127.99",
+    "stockQuantity": 47,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-111",
+    "name": "Plus Sports Watch",
+    "description": "Plus Sports Watch for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "76.99",
+    "stockQuantity": 54,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-112",
+    "name": "Pro Fitness Band",
+    "description": "Pro Fitness Band for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "94.99",
+    "stockQuantity": 12,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-113",
+    "name": "Elite Workout Timer",
+    "description": "Elite Workout Timer for fitness & wearables, featuring everyday wellness and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "112.99",
+    "stockQuantity": 19,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-114",
+    "name": "Essential Cycling Computer",
+    "description": "Essential Cycling Computer for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "130.99",
+    "stockQuantity": 26,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-115",
+    "name": "Plus Activity Tracker",
+    "description": "Plus Activity Tracker for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "148.99",
+    "stockQuantity": 33,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-116",
+    "name": "Pro Smart Jump Rope",
+    "description": "Pro Smart Jump Rope for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "97.99",
+    "stockQuantity": 40,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-117",
+    "name": "Elite Yoga Timer",
+    "description": "Elite Yoga Timer for fitness & wearables, featuring everyday wellness and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "115.99",
+    "stockQuantity": 47,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-118",
+    "name": "Essential Sleep Tracker",
+    "description": "Essential Sleep Tracker for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "133.99",
+    "stockQuantity": 54,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-119",
+    "name": "Plus Waterproof Earbuds",
+    "description": "Plus Waterproof Earbuds for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "151.99",
+    "stockQuantity": 12,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  },
+  {
+    "sku": "DEMO-120",
+    "name": "Pro GPS Watch",
+    "description": "Pro GPS Watch for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",
+    "price": "169.99",
+    "stockQuantity": 19,
+    "category": "Fitness & Wearables",
+    "imageUrl": "/assets/08-fitness-wearables.svg"
+  }
+]

@@ -1,140 +1,123 @@
 <div class="store">
-
   <header class="header">
-
-    <div class="brand">
-      <span class="brand-icon">✦</span>
-      <span>ShopSphere</span>
-    </div>
-
-    <div class="header-subtitle">
-      Smart Shopping Powered by AI
-    </div>
-
-    <div class="header-actions">
-      <span class="cart-label">🛒 Cart</span>
-    </div>
-
+    <button class="brand" (click)="showPage('shop')"><span class="brand-icon">✦</span> ShopSphere</button>
+    <nav>
+      <button [class.active]="page === 'shop'" (click)="showPage('shop')">Shop</button>
+      <button [class.active]="page === 'favorites'" (click)="showPage('favorites')">Recommended</button>
+      <button [class.active]="page === 'orders'" (click)="showPage('orders')">My Orders</button>
+    </nav>
+    <button class="cart-link" (click)="showPage('shop')">🛒 Cart <span>{{ cartCount }}</span></button>
   </header>
 
+  @if (message) { <div class="notice success">{{ message }} <button (click)="message = ''">×</button></div> }
+  @if (errorMessage) { <div class="notice error">{{ errorMessage }} <button (click)="errorMessage = ''">×</button></div> }
 
+  @if (page === 'shop') {
   <section class="hero">
-
-    <div class="hero-content">
-
-      <span class="eyebrow">WELCOME TO SHOPSPHERE</span>
-
-      <h1>
-        Discover products you'll love.
-      </h1>
-
-      <p>
-        Explore our collection of electronics and smart devices.
-        Personalized recommendations are coming next.
-      </p>
-
-      <a href="#products" class="hero-button">
-        Explore Products
-      </a>
-
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR EVERYDAY TECH STORE</span>
+      <h1>Find something<br><em>you'll love.</em></h1>
+      <p>Explore electronics, accessories, and everyday essentials, all in one place.</p>
+      <a href="#catalog">Shop the collection →</a>
     </div>
-
+    <div class="hero-decoration">✦<small>DISCOVER<br>MORE</small></div>
   </section>
 
-
-  <main id="products" class="main-content">
-
-    <div class="section-heading">
-
-      <div>
-        <span class="eyebrow">OUR COLLECTION</span>
-        <h2>Explore Products</h2>
-        <p>Discover products from our catalog.</p>
+  <div class="layout" id="catalog">
+    <aside class="filters-panel">
+      <div class="panel-heading"><h3>Filters</h3><button (click)="resetFilters()">Clear all</button></div>
+      <label class="field-label">Search products</label>
+      <input class="input" type="search" [(ngModel)]="searchText" placeholder="What are you looking for?" />
+      <label class="field-label">Category</label>
+      <select class="input" [(ngModel)]="category">
+        @for (cat of categories; track cat) { <option [value]="cat">{{ cat === 'All' ? 'All categories' : cat }}</option> }
+      </select>
+      <label class="field-label">Price range</label>
+      <div class="price-inputs">
+        <input class="input" type="number" min="0" placeholder="Min $" [(ngModel)]="minPrice" />
+        <input class="input" type="number" min="0" placeholder="Max $" [(ngModel)]="maxPrice" />
       </div>
+      <label class="check"><input type="checkbox" [(ngModel)]="inStockOnly" /> In stock only</label>
+      <div class="filters-foot">Find your next favorite item.</div>
+    </aside>
 
-      <div class="product-count">
-        {{ products.length }} products
+    <main class="catalog">
+      <div class="section-top">
+        <div><span class="eyebrow dark">SHOP THE COLLECTION</span><h2>Explore products</h2><p>{{ filteredProducts.length }} products found</p></div>
+        <label class="sort">Sort by
+          <select class="input" [(ngModel)]="sort">
+            <option value="featured">Featured</option>
+            <option value="priceLow">Price: low to high</option>
+            <option value="priceHigh">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+            <option value="stock">Most available</option>
+          </select>
+        </label>
       </div>
-
-    </div>
-
-
-    @if (loading) {
-    <div class="message">
-      Loading products from Spring Boot...
-    </div>
-    }
-
-
-    @if (errorMessage) {
-    <div class="message error">
-      {{ errorMessage }}
-    </div>
-    }
-
-
-    <div class="product-grid">
-
-      @for (product of products; track product.id) {
-
-      <article class="product-card">
-
-        <div class="product-image-placeholder">
-          <img
-            [src]="getProductImage(product)"
-            [alt]="product.name"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="product-details">
-
-            <span class="product-id">
-              PRODUCT #{{ product.id }}
-            </span>
-
-          <h3>{{ product.name }}</h3>
-
-          <p class="description">
-            {{ product.description }}
-          </p>
-
-          <div class="product-footer">
-
-            <div>
-              <div class="price">
-                {{ product.price | currency:'USD' }}
-              </div>
-
-              <span class="stock"
-                    [class.out-of-stock]="product.stockQuantity === 0">
-                  {{ product.stockQuantity > 0
-                      ? product.stockQuantity + ' in stock'
-                      : 'Out of stock' }}
-                </span>
-            </div>
-
-            <button
-              class="add-button"
-              [disabled]="product.stockQuantity === 0">
-              Add +
-            </button>
-
+      <div class="chips">
+        @for (cat of categories; track cat) {
+        <button [class.selected]="category === cat" (click)="category = cat">{{ cat }}</button>
+        }
+      </div>
+      @if (loading) { <div class="empty">Loading products...</div> }
+      @else if (!filteredProducts.length) { <div class="empty">No products match your filters. <button (click)="resetFilters()">Reset filters</button></div> }
+      <div class="grid">
+        @for (p of filteredProducts; track p.id) {
+        <article class="product-card">
+          <div class="image-area"><img [src]="p.image" [alt]="p.name" loading="lazy"/><span class="tag">{{ p.category }}</span></div>
+          <div class="card-body"><span class="product-code">ITEM #{{ p.id }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p>
+            <div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong><span [class.sold-out]="p.stockQuantity === 0">{{ p.stockQuantity > 0 ? 'In stock' : 'Sold out' }}</span></div>
+            <div class="card-buttons"><button class="secondary" (click)="openSimilar(p)">View similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p)">Add to cart</button></div>
           </div>
+        </article>
+        }
+      </div>
+    </main>
 
-        </div>
-
-      </article>
-
+    <aside class="cart-panel">
+      <div class="panel-heading"><h3>Your cart</h3><span>{{ cartCount }} items</span></div>
+      @if (!cart.length) { <div class="cart-empty">🛍️<p>Your cart is empty</p><small>Find something you love and add it here.</small></div> }
+      @for (line of cart; track line.product.id) {
+      <div class="cart-item"><img [src]="line.product.image" [alt]="line.product.name"/><div><strong>{{ line.product.name }}</strong><small>{{ line.product.price | currency:'USD' }}</small>
+        <div class="quantity"><button (click)="changeQuantity(line.product.id,-1)">−</button><span>{{ line.quantity }}</span><button (click)="changeQuantity(line.product.id,1)">+</button><button class="remove" (click)="removeFromCart(line.product.id)">Remove</button></div>
+      </div></div>
       }
+      <label class="field-label">Shopping as</label>
+      <select class="input" [(ngModel)]="selectedUserId">
+        <option [ngValue]="null">Select customer</option>
+        @for (customer of customers; track customer.id) { <option [ngValue]="customer.id">{{ customer.name }}</option> }
+      </select>
+      <div class="subtotal"><span>Subtotal</span><strong>{{ cartTotal | currency:'USD' }}</strong></div>
+      <button class="checkout" [disabled]="!cart.length || selectedUserId === null || working" (click)="checkout()">{{ working ? 'Placing order...' : 'Checkout →' }}</button>
+      <small class="checkout-note">Demo checkout. No payment is collected.</small>
+    </aside>
+  </div>
+  }
 
-    </div>
+  @if (page === 'favorites') {
+  <section class="inner"><span class="eyebrow dark">JUST FOR YOU</span><h1>Recommended for you</h1><p>Discover products based on your shopping history.</p>
+    <div class="customer-select"><label>Choose customer</label><select class="input" [(ngModel)]="selectedUserId" (ngModelChange)="loadPersonalized()"><option [ngValue]="null">Select customer</option>@for (c of customers; track c.id) {<option [ngValue]="c.id">{{ c.name }}</option>}</select><button class="primary" (click)="loadPersonalized()">Refresh</button></div>
+    @if (recommendationLoading) { <div class="empty">Finding recommendations...</div> }
+    @if (recommendationMessage) { <div class="empty">{{ recommendationMessage }}</div> }
+    <div class="grid recommendations">@for (p of personalized; track p.id) {
+      <article class="product-card"><div class="image-area"><img [src]="p.image" [alt]="p.name" /></div><div class="card-body"><span class="product-code">{{ p.category }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong></div><div class="card-buttons"><button class="secondary" (click)="openSimilar(p)">View similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p); showPage('shop')">Add to cart</button></div></div></article>
+      }</div>
+  </section>
+  }
 
-  </main>
+  @if (page === 'orders') {
+  <section class="inner"><span class="eyebrow dark">YOUR PURCHASES</span><h1>Order history</h1><p>See the orders placed through the store.</p><button class="primary" (click)="loadOrders()">Refresh orders</button>
+    @if (lastOrder) { <div class="order-success">✓ Order #{{ lastOrder.orderId }} placed successfully. Total: {{ lastOrder.totalAmount | currency:'USD' }}</div> }
+    <div class="orders">@for (o of orders; track o.orderId) { <div class="order-row"><div><strong>Order #{{ o.orderId }}</strong><small>Customer #{{ o.userId }} · {{ o.createdAt | date:'medium' }}</small></div><span class="order-status">{{ o.status }}</span><strong>{{ o.totalAmount | currency:'USD' }}</strong></div> } @empty { <div class="empty">No orders found.</div> }</div>
+  </section>
+  }
 
-  <footer>
-    ShopSphere · E-Commerce Order Processing System
-    <span>Angular + Spring Boot + Kafka + pgvector</span>
-  </footer>
-
+  @if (selectedProduct) {
+  <div class="overlay" (click)="closeSimilar()"><div class="dialog" role="dialog" aria-modal="true" aria-label="Related products" (click)="$event.stopPropagation()"><div class="panel-heading"><div><span class="eyebrow dark">YOU MAY ALSO LIKE</span><h2>Similar to {{ selectedProduct.name }}</h2></div><button class="close" (click)="closeSimilar()">×</button></div>
+    @if (similarLoading) { <div class="empty">Finding related products...</div> }
+    @if (similarMessage) { <div class="empty">{{ similarMessage }}</div> }
+    <div class="similar-grid">@for (p of similar; track p.id) { <div class="similar-item"><img [src]="p.image" [alt]="p.name"/><strong>{{ p.name }}</strong><span>{{ p.price | currency:'USD' }}</span><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p)">Add to cart</button></div> }</div>
+  </div></div>
+  }
+  <footer><strong>✦ ShopSphere</strong><span>Discover more. Shop better.</span><small>© 2026 ShopSphere. Demo store.</small></footer>
 </div>
