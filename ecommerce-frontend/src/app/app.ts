@@ -28,6 +28,10 @@ export class App implements OnInit {
   similar: DisplayProduct[] = [];
   personalized: DisplayProduct[] = [];
   selectedProduct: DisplayProduct | null = null;
+  detailProduct: DisplayProduct | null = null;
+  detailQuantity = 1;
+  pageNumber = 1;
+  readonly pageSize = 16;
   selectedUserId: number | null = null;
   page: Page = 'shop';
   searchText = '';
@@ -55,6 +59,7 @@ export class App implements OnInit {
 
   ngOnInit(): void {
     // Load products immediately. Metadata and customer requests must never block the store.
+    this.restoreCart();
     this.loadProducts();
     this.http.get<CatalogRecord[]>('/demo-products.json').subscribe({
       next: rows => {
@@ -80,6 +85,7 @@ export class App implements OnInit {
     this.productsApi.getProducts().subscribe({
       next: rows => {
         this.products = (Array.isArray(rows) ? rows : []).map(p => this.decorate(p));
+        this.syncCartWithStock();
         this.loading = false;
       },
       error: err => {
@@ -135,6 +141,46 @@ export class App implements OnInit {
     this.searchText = ''; this.category = 'All'; this.sort = 'featured';
     this.minPrice = null; this.maxPrice = null; this.inStockOnly = false;
   }
+  get pageCount(): number { return Math.max(1, Math.ceil(this.filteredProducts.length / this.pageSize)); }
+  get currentPage(): number { return Math.min(this.pageNumber, this.pageCount); }
+  get visibleProducts(): DisplayProduct[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.filteredProducts.slice(start, start + this.pageSize);
+  }
+  changePage(delta: number): void {
+    this.pageNumber = Math.max(1, Math.min(this.pageCount, this.currentPage + delta));
+  }
+  openDetails(product: DisplayProduct): void { this.detailProduct = product; this.detailQuantity = 1; }
+  closeDetails(): void { this.detailProduct = null; }
+  showSimilarFromDetails(): void {
+    const product = this.detailProduct;
+    if (!product) return;
+    this.closeDetails();
+    this.openSimilar(product);
+  }
+  addDetailToCart(): void {
+    if (!this.detailProduct) return;
+    const current = this.cart.find(line => line.product.id === this.detailProduct?.id)?.quantity || 0;
+    const amount = Math.min(Math.floor(Number(this.detailQuantity) || 0), this.detailProduct.stockQuantity - current);
+    for (let i = 0; i < amount; i++) this.addToCart(this.detailProduct);
+    this.closeDetails();
+  }
+  private persistCart(): void {
+    try { localStorage.setItem('shopsphere-cart-v1', JSON.stringify(this.cart.map(line => ({id: line.product.id, quantity: line.quantity})))); } catch {}
+  }
+  private restoreCart(): void {
+    try {
+      const rows = JSON.parse(localStorage.getItem('shopsphere-cart-v1') || '[]') as {id: number; quantity: number}[];
+      if (Array.isArray(rows)) this.cart = rows.filter(row => Number.isFinite(row.id) && Number.isFinite(row.quantity) && row.quantity > 0).map(row => ({product: {id: row.id} as DisplayProduct, quantity: Math.floor(row.quantity)}));
+    } catch { this.cart = []; }
+  }
+  private syncCartWithStock(): void {
+    this.cart = this.cart.map(line => {
+      const current = this.products.find(p => p.id === line.product.id);
+      return current ? {product: current, quantity: Math.min(line.quantity, current.stockQuantity)} : null;
+    }).filter((line): line is CartLine => line !== null && line.quantity > 0);
+    this.persistCart();
+  }
   get cartCount(): number { return this.cart.reduce((sum,l) => sum + l.quantity, 0); }
   get cartTotal(): number { return this.cart.reduce((sum,l) => sum + Number(l.product.price) * l.quantity, 0); }
   get selectedCustomerName(): string {
@@ -150,6 +196,7 @@ export class App implements OnInit {
     const current = line?.quantity || 0;
     if (current >= p.stockQuantity) { this.errorMessage = 'No more stock available for this product.'; return; }
     if (line) line.quantity++; else this.cart.push({ product: p, quantity: 1 });
+    this.persistCart();
     this.message = `${p.name} added to your cart`;
     this.errorMessage = '';
   }
@@ -158,56 +205,105 @@ export class App implements OnInit {
     if (!line) return;
     line.quantity = Math.max(0, Math.min(line.product.stockQuantity, line.quantity + delta));
     this.cart = this.cart.filter(l => l.quantity > 0);
+    this.persistCart();
   }
-  removeFromCart(id: number): void { this.cart = this.cart.filter(l => l.product.id !== id); }
+  removeFromCart(id: number): void { this.cart = this.cart.filter(l => l.product.id !== id); this.persistCart(); }
+  private matchSuggestedProduct(row: SuggestedProduct): DisplayProduct | undefined {
+    const productId = Number(row.productId);
+    const byId = this.products.find(product => Number(product.id) === productId);
+    if (byId) return byId;
+
+    const requestedName = (row.productName || '').trim().toLowerCase();
+    if (!requestedName) return undefined;
+    return this.products.find(product => product.name.trim().toLowerCase() === requestedName);
+  }
+
   openSimilar(p: DisplayProduct): void {
-    this.selectedProduct = p; this.similar = []; this.similarLoading = true; this.similarMessage = '';
+    this.selectedProduct = p;
+    this.similar = [];
+    this.similarLoading = true;
+    this.similarMessage = '';
+
     this.http.get<SuggestedProduct[]>(`/api/vector/products/${p.id}/similar?limit=6`).subscribe({
-      next: rows => {
-        const ids = new Set((Array.isArray(rows) ? rows : []).map(r => Number(r.productId)));
-        this.similar = this.products.filter(item => ids.has(item.id) && item.id !== p.id).slice(0,6);
-        this.similarLoading = false;
-        if (!this.similar.length) this.similarMessage = 'No related products found for this item.';
-      },
-      error: () => { this.similarLoading = false; this.similarMessage = 'Related products are temporarily unavailable.'; }
-    });
+next: rows => {
+  const suggestions = Array.isArray(rows) ? rows : [];
+  const matched = suggestions
+    .map(row => this.matchSuggestedProduct(row))
+    .filter((item): item is DisplayProduct => item !== undefined && Number(item.id) !== Number(p.id));
+
+  this.similar = Array.from(new Map(matched.map(item => [item.id, item])).values()).slice(0, 6);
+  this.similarLoading = false;
+
+  console.log('Similar API results:', suggestions.length, 'Matched catalog products:', this.similar.length);
+
+  if (suggestions.length === 0) {
+    this.similarMessage = 'No related products were returned for this item.';
+  } else if (this.similar.length === 0) {
+    this.similarMessage = 'Related products were found, but they are not available in the current store catalog.';
+  } else if (this.similar.length < suggestions.length) {
+    this.similarMessage = `Showing ${this.similar.length} available related products.`;
   }
-  closeSimilar(): void { this.selectedProduct = null; }
-  loadPersonalized(): void {
-    this.personalized = [];
-    if (this.selectedUserId === null) { this.recommendationMessage = 'Select a customer to see suggestions.'; return; }
-    this.recommendationLoading = true; this.recommendationMessage = '';
-    this.http.get<SuggestedProduct[]>(`/api/recommendations/users/${this.selectedUserId}?limit=8`).subscribe({
-      next: rows => {
-        const ids = new Set((Array.isArray(rows) ? rows : []).map(r => Number(r.productId)));
-        this.personalized = this.products.filter(p => ids.has(p.id));
-        this.recommendationLoading = false;
-        if (!this.personalized.length) this.recommendationMessage = 'No suggestions yet. Place an order for this customer, then try again.';
-      },
-      error: () => { this.recommendationLoading = false; this.recommendationMessage = 'Suggestions are not available for this customer yet.'; }
-    });
+},
+  error: err => {
+  console.error('Similar products request failed:', err);
+  this.similarLoading = false;
+  this.similarMessage = 'Related products are temporarily unavailable.';
+}
+});
+}
+closeSimilar(): void { this.selectedProduct = null; }
+loadPersonalized(): void {
+  this.personalized = [];
+  if (this.selectedUserId === null) {
+  this.recommendationMessage = 'Select a customer to see suggestions.';
+  return;
+}
+this.recommendationLoading = true;
+this.recommendationMessage = '';
+
+this.http.get<SuggestedProduct[]>(`/api/recommendations/users/${this.selectedUserId}?limit=8`).subscribe({
+  next: rows => {
+    const suggestions = Array.isArray(rows) ? rows : [];
+    const matched = suggestions
+      .map(row => this.matchSuggestedProduct(row))
+      .filter((item): item is DisplayProduct => item !== undefined);
+    this.personalized = Array.from(new Map(matched.map(item => [item.id, item])).values());
+    this.recommendationLoading = false;
+    if (!this.personalized.length) {
+      this.recommendationMessage = suggestions.length
+        ? 'Suggested products were found, but they are not available in the current store catalog.'
+        : 'No suggestions yet. Place an order for this customer, then try again.';
+    }
+  },
+  error: err => {
+    console.error('Personalized recommendations request failed:', err);
+    this.recommendationLoading = false;
+    this.recommendationMessage = 'Suggestions are not available for this customer yet.';
   }
-  checkout(): void {
-    if (this.selectedUserId === null) { this.errorMessage = 'Please select a customer before checkout.'; return; }
-    if (!this.cart.length || this.working) return;
-    this.working = true; this.errorMessage = ''; this.message = '';
-    const payload = { userId: this.selectedUserId, items: this.cart.map(l => ({ productId: l.product.id, quantity: l.quantity })) };
-    this.http.post<OrderSummary>('/api/orders', payload).subscribe({
-      next: order => {
-        this.lastOrder = order; this.cart = []; this.working = false;
-        this.message = `Order #${order.orderId} placed successfully!`;
-        this.loadProducts(); this.showPage('orders');
-      },
-      error: err => {
-        this.working = false;
-        this.errorMessage = typeof err?.error === 'string' ? err.error : (err?.error?.message || 'Checkout failed. Please check your customer and stock.');
-      }
-    });
+});
+}
+checkout(): void {
+  if (this.selectedUserId === null) { this.errorMessage = 'Please select a customer before checkout.'; return; }
+if (!this.cart.length || this.working) return;
+if (this.cart.some(line => line.quantity > line.product.stockQuantity)) { this.errorMessage = 'Some products are no longer available in the requested quantity.'; return; }
+this.working = true; this.errorMessage = ''; this.message = '';
+const payload = { userId: this.selectedUserId, items: this.cart.map(l => ({ productId: l.product.id, quantity: l.quantity })) };
+this.http.post<OrderSummary>('/api/orders', payload).subscribe({
+  next: order => {
+    this.lastOrder = order; this.cart = []; this.persistCart(); this.working = false;
+    this.message = `Order #${order.orderId} placed successfully!`;
+    this.loadProducts(); this.showPage('orders');
+  },
+  error: err => {
+    this.working = false;
+    this.errorMessage = typeof err?.error === 'string' ? err.error : (err?.error?.message || 'Checkout failed. Please check your customer and stock.');
   }
-  loadOrders(): void {
-    this.http.get<OrderSummary[]>('/api/orders').subscribe({
-      next: rows => { this.orders = (Array.isArray(rows) ? rows : []).sort((a,b) => b.orderId - a.orderId); },
-      error: () => { this.errorMessage = 'Order history is temporarily unavailable.'; }
-    });
-  }
+});
+}
+loadOrders(): void {
+  this.http.get<OrderSummary[]>('/api/orders').subscribe({
+    next: rows => { this.orders = (Array.isArray(rows) ? rows : []).sort((a,b) => b.orderId - a.orderId); },
+    error: () => { this.errorMessage = 'Order history is temporarily unavailable.'; }
+  });
+}
 }

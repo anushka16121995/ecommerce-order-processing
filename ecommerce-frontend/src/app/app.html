@@ -62,16 +62,23 @@
       @if (loading) { <div class="empty">Loading products...</div> }
       @else if (!filteredProducts.length) { <div class="empty">No products match your filters. <button (click)="resetFilters()">Reset filters</button></div> }
       <div class="grid">
-        @for (p of filteredProducts; track p.id) {
+        @for (p of visibleProducts; track p.id) {
         <article class="product-card">
           <div class="image-area"><img [src]="p.image" [alt]="p.name" loading="lazy"/><span class="tag">{{ p.category }}</span></div>
           <div class="card-body"><span class="product-code">ITEM #{{ p.id }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p>
             <div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong><span [class.sold-out]="p.stockQuantity === 0">{{ p.stockQuantity > 0 ? 'In stock' : 'Sold out' }}</span></div>
-            <div class="card-buttons"><button class="secondary" (click)="openSimilar(p)">View similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p)">Add to cart</button></div>
+            <div class="card-buttons"><button class="secondary" (click)="openDetails(p)">Details</button><button class="secondary" (click)="openSimilar(p)">Similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p)">Add to cart</button></div>
           </div>
         </article>
         }
       </div>
+      @if (!loading && pageCount > 1) {
+      <div class="pagination">
+        <button (click)="changePage(-1)" [disabled]="currentPage <= 1">← Previous</button>
+        <span>Page {{ currentPage }} of {{ pageCount }}</span>
+        <button (click)="changePage(1)" [disabled]="currentPage >= pageCount">Next →</button>
+      </div>
+      }
     </main>
 
     <aside class="cart-panel">
@@ -100,7 +107,7 @@
     @if (recommendationLoading) { <div class="empty">Finding recommendations...</div> }
     @if (recommendationMessage) { <div class="empty">{{ recommendationMessage }}</div> }
     <div class="grid recommendations">@for (p of personalized; track p.id) {
-      <article class="product-card"><div class="image-area"><img [src]="p.image" [alt]="p.name" /></div><div class="card-body"><span class="product-code">{{ p.category }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong></div><div class="card-buttons"><button class="secondary" (click)="openSimilar(p)">View similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p); showPage('shop')">Add to cart</button></div></div></article>
+      <article class="product-card"><div class="image-area"><img [src]="p.image" [alt]="p.name" /></div><div class="card-body"><span class="product-code">{{ p.category }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong></div><div class="card-buttons"><button class="secondary" (click)="openDetails(p)">Details</button><button class="secondary" (click)="openSimilar(p)">Similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p); showPage('shop')">Add to cart</button></div></div></article>
       }</div>
   </section>
   }
@@ -110,6 +117,30 @@
     @if (lastOrder) { <div class="order-success">✓ Order #{{ lastOrder.orderId }} placed successfully. Total: {{ lastOrder.totalAmount | currency:'USD' }}</div> }
     <div class="orders">@for (o of orders; track o.orderId) { <div class="order-row"><div><strong>Order #{{ o.orderId }}</strong><small>Customer #{{ o.userId }} · {{ o.createdAt | date:'medium' }}</small></div><span class="order-status">{{ o.status }}</span><strong>{{ o.totalAmount | currency:'USD' }}</strong></div> } @empty { <div class="empty">No orders found.</div> }</div>
   </section>
+  }
+
+  @if (detailProduct) {
+  <div class="overlay" (click)="closeDetails()">
+    <div class="dialog details-dialog" role="dialog" aria-modal="true" aria-label="Product details" (click)="$event.stopPropagation()">
+      <div class="panel-heading"><h2>Product details</h2><button class="close" (click)="closeDetails()">×</button></div>
+      <div class="detail-layout">
+        <img class="detail-image" [src]="detailProduct.image" [alt]="detailProduct.name" />
+        <div>
+          <span class="product-code">{{ detailProduct.category }}</span>
+          <h2>{{ detailProduct.name }}</h2>
+          <p>{{ detailProduct.description }}</p>
+          <h2>{{ detailProduct.price | currency:'USD' }}</h2>
+          <p>{{ detailProduct.stockQuantity > 0 ? detailProduct.stockQuantity + ' available' : 'Out of stock' }}</p>
+          <label class="field-label" for="detail-quantity">Quantity</label>
+          <input id="detail-quantity" class="input detail-quantity" type="number" min="1" [max]="detailProduct.stockQuantity" [(ngModel)]="detailQuantity" />
+          <div class="card-buttons">
+            <button class="primary" [disabled]="detailProduct.stockQuantity === 0 || detailQuantity < 1 || detailQuantity > detailProduct.stockQuantity" (click)="addDetailToCart()">Add to cart</button>
+            <button class="secondary" (click)="showSimilarFromDetails()">View similar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   }
 
   @if (selectedProduct) {
