@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -18,7 +18,7 @@ type Page = 'shop' | 'favorites' | 'orders';
   selector: 'app-root', standalone: true, imports: [CommonModule, FormsModule],
   templateUrl: './app.html', styleUrl: './app.scss'
 })
-export class App implements OnInit {
+export class App implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   private productsApi = inject(ProductService);
   products: DisplayProduct[] = [];
@@ -44,8 +44,42 @@ export class App implements OnInit {
   working = false;
   similarLoading = false;
   recommendationLoading = false;
-  errorMessage = '';
-  message = '';
+  private successTimer: ReturnType<typeof setTimeout> | undefined;
+  private errorTimer: ReturnType<typeof setTimeout> | undefined;
+  // Signals notify Angular immediately, including when a timer fires.
+  private readonly successText = signal('');
+  private readonly errorText = signal('');
+
+  get message(): string { return this.successText(); }
+  set message(value: string) {
+    this.successText.set(value);
+    if (this.successTimer !== undefined) clearTimeout(this.successTimer);
+    this.successTimer = undefined;
+    if (value) {
+      this.successTimer = setTimeout(() => {
+        this.successText.set('');
+        this.successTimer = undefined;
+      }, 3500);
+    }
+  }
+
+  get errorMessage(): string { return this.errorText(); }
+  set errorMessage(value: string) {
+    this.errorText.set(value);
+    if (this.errorTimer !== undefined) clearTimeout(this.errorTimer);
+    this.errorTimer = undefined;
+    if (value) {
+      this.errorTimer = setTimeout(() => {
+        this.errorText.set('');
+        this.errorTimer = undefined;
+      }, 6500);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.successTimer) clearTimeout(this.successTimer);
+    if (this.errorTimer) clearTimeout(this.errorTimer);
+  }
   similarMessage = '';
   recommendationMessage = '';
   lastOrder: OrderSummary | null = null;
@@ -225,85 +259,85 @@ export class App implements OnInit {
     this.similarMessage = '';
 
     this.http.get<SuggestedProduct[]>(`/api/vector/products/${p.id}/similar?limit=6`).subscribe({
-next: rows => {
-  const suggestions = Array.isArray(rows) ? rows : [];
-  const matched = suggestions
-    .map(row => this.matchSuggestedProduct(row))
-    .filter((item): item is DisplayProduct => item !== undefined && Number(item.id) !== Number(p.id));
+      next: rows => {
+        const suggestions = Array.isArray(rows) ? rows : [];
+        const matched = suggestions
+          .map(row => this.matchSuggestedProduct(row))
+          .filter((item): item is DisplayProduct => item !== undefined && Number(item.id) !== Number(p.id));
 
-  this.similar = Array.from(new Map(matched.map(item => [item.id, item])).values()).slice(0, 6);
-  this.similarLoading = false;
+        this.similar = Array.from(new Map(matched.map(item => [item.id, item])).values()).slice(0, 6);
+        this.similarLoading = false;
 
-  console.log('Similar API results:', suggestions.length, 'Matched catalog products:', this.similar.length);
+        console.log('Similar API results:', suggestions.length, 'Matched catalog products:', this.similar.length);
 
-  if (suggestions.length === 0) {
-    this.similarMessage = 'No related products were returned for this item.';
-  } else if (this.similar.length === 0) {
-    this.similarMessage = 'Related products were found, but they are not available in the current store catalog.';
-  } else if (this.similar.length < suggestions.length) {
-    this.similarMessage = `Showing ${this.similar.length} available related products.`;
+        if (suggestions.length === 0) {
+          this.similarMessage = 'No related products were returned for this item.';
+        } else if (this.similar.length === 0) {
+          this.similarMessage = 'Related products were found, but they are not available in the current store catalog.';
+        } else if (this.similar.length < suggestions.length) {
+          this.similarMessage = `Showing ${this.similar.length} available related products.`;
+        }
+      },
+      error: err => {
+        console.error('Similar products request failed:', err);
+        this.similarLoading = false;
+        this.similarMessage = 'Related products are temporarily unavailable.';
+      }
+    });
   }
-},
-  error: err => {
-  console.error('Similar products request failed:', err);
-  this.similarLoading = false;
-  this.similarMessage = 'Related products are temporarily unavailable.';
-}
-});
-}
-closeSimilar(): void { this.selectedProduct = null; }
-loadPersonalized(): void {
-  this.personalized = [];
-  if (this.selectedUserId === null) {
-  this.recommendationMessage = 'Select a customer to see suggestions.';
-  return;
-}
-this.recommendationLoading = true;
-this.recommendationMessage = '';
-
-this.http.get<SuggestedProduct[]>(`/api/recommendations/users/${this.selectedUserId}?limit=8`).subscribe({
-  next: rows => {
-    const suggestions = Array.isArray(rows) ? rows : [];
-    const matched = suggestions
-      .map(row => this.matchSuggestedProduct(row))
-      .filter((item): item is DisplayProduct => item !== undefined);
-    this.personalized = Array.from(new Map(matched.map(item => [item.id, item])).values());
-    this.recommendationLoading = false;
-    if (!this.personalized.length) {
-      this.recommendationMessage = suggestions.length
-        ? 'Suggested products were found, but they are not available in the current store catalog.'
-        : 'No suggestions yet. Place an order for this customer, then try again.';
+  closeSimilar(): void { this.selectedProduct = null; }
+  loadPersonalized(): void {
+    this.personalized = [];
+    if (this.selectedUserId === null) {
+      this.recommendationMessage = 'Select a customer to see suggestions.';
+      return;
     }
-  },
-  error: err => {
-    console.error('Personalized recommendations request failed:', err);
-    this.recommendationLoading = false;
-    this.recommendationMessage = 'Suggestions are not available for this customer yet.';
+    this.recommendationLoading = true;
+    this.recommendationMessage = '';
+
+    this.http.get<SuggestedProduct[]>(`/api/recommendations/users/${this.selectedUserId}?limit=8`).subscribe({
+      next: rows => {
+        const suggestions = Array.isArray(rows) ? rows : [];
+        const matched = suggestions
+          .map(row => this.matchSuggestedProduct(row))
+          .filter((item): item is DisplayProduct => item !== undefined);
+        this.personalized = Array.from(new Map(matched.map(item => [item.id, item])).values());
+        this.recommendationLoading = false;
+        if (!this.personalized.length) {
+          this.recommendationMessage = suggestions.length
+            ? 'Suggested products were found, but they are not available in the current store catalog.'
+            : 'No suggestions yet. Place an order for this customer, then try again.';
+        }
+      },
+      error: err => {
+        console.error('Personalized recommendations request failed:', err);
+        this.recommendationLoading = false;
+        this.recommendationMessage = 'Suggestions are not available for this customer yet.';
+      }
+    });
   }
-});
-}
-checkout(): void {
-  if (this.selectedUserId === null) { this.errorMessage = 'Please select a customer before checkout.'; return; }
-if (!this.cart.length || this.working) return;
-if (this.cart.some(line => line.quantity > line.product.stockQuantity)) { this.errorMessage = 'Some products are no longer available in the requested quantity.'; return; }
-this.working = true; this.errorMessage = ''; this.message = '';
-const payload = { userId: this.selectedUserId, items: this.cart.map(l => ({ productId: l.product.id, quantity: l.quantity })) };
-this.http.post<OrderSummary>('/api/orders', payload).subscribe({
-  next: order => {
-    this.lastOrder = order; this.cart = []; this.persistCart(); this.working = false;
-    this.message = `Order #${order.orderId} placed successfully!`;
-    this.loadProducts(); this.showPage('orders');
-  },
-  error: err => {
-    this.working = false;
-    this.errorMessage = typeof err?.error === 'string' ? err.error : (err?.error?.message || 'Checkout failed. Please check your customer and stock.');
+  checkout(): void {
+    if (this.selectedUserId === null) { this.errorMessage = 'Please select a customer before checkout.'; return; }
+    if (!this.cart.length || this.working) return;
+    if (this.cart.some(line => line.quantity > line.product.stockQuantity)) { this.errorMessage = 'Some products are no longer available in the requested quantity.'; return; }
+    this.working = true; this.errorMessage = ''; this.message = '';
+    const payload = { userId: this.selectedUserId, items: this.cart.map(l => ({ productId: l.product.id, quantity: l.quantity })) };
+    this.http.post<OrderSummary>('/api/orders', payload).subscribe({
+      next: order => {
+        this.lastOrder = order; this.cart = []; this.persistCart(); this.working = false;
+        this.message = `Order #${order.orderId} placed successfully!`;
+        this.loadProducts(); this.showPage('orders');
+      },
+      error: err => {
+        this.working = false;
+        this.errorMessage = typeof err?.error === 'string' ? err.error : (err?.error?.message || 'Checkout failed. Please check your customer and stock.');
+      }
+    });
   }
-});
-}
-loadOrders(): void {
-  this.http.get<OrderSummary[]>('/api/orders').subscribe({
-    next: rows => { this.orders = (Array.isArray(rows) ? rows : []).sort((a,b) => b.orderId - a.orderId); },
-    error: () => { this.errorMessage = 'Order history is temporarily unavailable.'; }
-  });
-}
+  loadOrders(): void {
+    this.http.get<OrderSummary[]>('/api/orders').subscribe({
+      next: rows => { this.orders = (Array.isArray(rows) ? rows : []).sort((a,b) => b.orderId - a.orderId); },
+      error: () => { this.errorMessage = 'Order history is temporarily unavailable.'; }
+    });
+  }
 }
