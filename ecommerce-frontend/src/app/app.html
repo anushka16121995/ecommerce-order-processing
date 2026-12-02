@@ -103,13 +103,24 @@
   }
 
   @if (page === 'favorites') {
-  <section class="inner"><span class="eyebrow dark">JUST FOR YOU</span><h1>Recommended for you</h1><p>Discover products based on your shopping history.</p>
-    <div class="customer-select"><label>Choose customer</label><select class="input" [(ngModel)]="selectedUserId" (ngModelChange)="loadPersonalized()"><option [ngValue]="null">Select customer</option>@for (c of customers; track c.id) {<option [ngValue]="c.id">{{ c.name }}</option>}</select><button class="primary" (click)="loadPersonalized()">Refresh</button></div>
+  <section class="inner preference-page"><span class="eyebrow dark">JUST FOR YOU</span><h1>Recommended for you</h1><p>Discover products based on your shopping interests.</p>
+    <div class="customer-select"><label>Shopping as</label><select class="input" [ngModel]="selectedUserId" (ngModelChange)="changeCustomer($event)" [disabled]="feedbackBusy()"><option [ngValue]="null">Select customer</option>@for (c of customers; track c.id) {<option [ngValue]="c.id">{{ c.name }}</option>}</select></div>
+    <div class="feedback-actions"><button class="secondary" [class.chosen]="recommendationMode === 'adaptive'" (click)="changeMode('adaptive')">Personalized</button><button class="secondary" [class.chosen]="recommendationMode === 'original'" (click)="changeMode('original')">Based on purchases</button><button class="secondary" (click)="loadPersonalized()">Refresh</button></div>
+    @if (preferenceError()) { <p role="alert">{{ preferenceError() }}</p> }
+    @if (profile(); as pr) {
+    <div class="profile-panel"><h2>Your shopping profile</h2><div class="profile-stats"><div><strong>{{ pr.purchasedProducts }}</strong>Purchased products</div><div><strong>{{ pr.likedProducts }}</strong>Liked products</div><div><strong>{{ pr.dislikedProducts }}</strong>Disliked products</div></div>
+      @for (interest of pr.favoriteClusters; track interest) { <div class="interest-row"><span>{{ interest }}</span><span>{{ pr.clusterPreferences[interest] | percent:'1.0-0' }}</span><div class="interest-track"><div [style.width.%]="pr.clusterPreferences[interest] * 100"></div></div></div> }
+    </div>
+    }
     @if (recommendationLoading) { <div class="empty">Finding recommendations...</div> }
     @if (recommendationMessage) { <div class="empty">{{ recommendationMessage }}</div> }
     <div class="grid recommendations">@for (p of personalized; track p.id) {
-      <article class="product-card"><div class="image-area"><img [src]="p.image" [alt]="p.name" /></div><div class="card-body"><span class="product-code">{{ p.category }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong></div><div class="card-buttons"><button class="secondary" (click)="openDetails(p)">Details</button><button class="secondary" (click)="openSimilar(p)">Similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p); showPage('shop')">Add to cart</button></div></div></article>
+      <article class="product-card"><div class="image-area"><img [src]="p.image" [alt]="p.name" /></div><div class="card-body"><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong></div>
+        @if (reasonsFor(p.id).length) { <div class="assistant-reason"><strong>Why this product?</strong>@for (reason of reasonsFor(p.id); track $index) { <div>{{ reason }}</div> }</div> }
+        <div class="feedback-actions"><button class="secondary" [class.chosen]="feedbackFor(p.id) === 'LIKE'" [disabled]="selectedUserId === null || feedbackBusy()" (click)="saveFeedback(p.id, 'LIKE')">Interested</button><button class="secondary" [class.chosen]="feedbackFor(p.id) === 'DISLIKE'" [disabled]="selectedUserId === null || feedbackBusy()" (click)="saveFeedback(p.id, 'DISLIKE')">Not interested</button></div>
+        <div class="card-buttons"><button class="secondary" (click)="openDetails(p)">Details</button><button class="primary" [disabled]="!(p.stockQuantity > 0)" (click)="addToCart(p)">Add to cart</button></div></div></article>
       }</div>
+    <div class="profile-panel"><h2>Manage your preferences</h2>@for (f of feedbackRows(); track f.productId) { <div class="saved-preference"><span>{{ f.productName }} · {{ f.feedbackType === 'LIKE' ? 'Interested' : 'Not interested' }}</span><button class="secondary" [disabled]="feedbackBusy()" (click)="removeFeedback(f.productId)">Remove</button></div> } @empty { <p>No saved preferences yet.</p> }</div>
   </section>
   }
 
@@ -118,6 +129,7 @@
     <span class="eyebrow dark">PERSONAL SHOPPING</span>
     <h1>Find the right products for you</h1>
     <p>Describe what you need and we will find matching products in your budget.</p>
+    <div class="customer-select"><label>Shopping as</label><select class="input" [ngModel]="selectedUserId" (ngModelChange)="changeCustomer($event)" [disabled]="feedbackBusy()"><option [ngValue]="null">Select customer</option>@for (c of customers; track c.id) {<option [ngValue]="c.id">{{ c.name }}</option>}</select></div>
     <form class="assistant-form" (ngSubmit)="searchAssistant()">
       <label class="field-label" for="assistant-query">What are you looking for?</label>
       <textarea class="input" id="assistant-query" name="assistantQuery" [(ngModel)]="assistantQuery" rows="3" maxlength="1000" required placeholder="Wireless headphones for running and exercising"></textarea>
@@ -144,7 +156,7 @@
         <div class="card-body">
           <h3>{{ result.productName }}</h3><p>{{ result.description }}</p>
           <div class="price-row"><strong>{{ result.price | currency:'USD' }}</strong><span>In stock</span></div>
-          <div class="assistant-reason"><strong>Why this product?</strong><div>{{ result.reason }}</div></div>
+          <div class="assistant-reason"><strong>Why this product?</strong><div>{{ result.reason }}</div></div><div class="feedback-actions"><button class="secondary" [class.chosen]="feedbackFor(result.productId) === 'LIKE'" [disabled]="selectedUserId === null || feedbackBusy()" (click)="saveFeedback(result.productId, 'LIKE')">Interested</button><button class="secondary" [class.chosen]="feedbackFor(result.productId) === 'DISLIKE'" [disabled]="selectedUserId === null || feedbackBusy()" (click)="saveFeedback(result.productId, 'DISLIKE')">Not interested</button></div>
           <div class="card-buttons"><button class="secondary" (click)="openDetails(assistantProduct(result))">Details</button><button class="primary" (click)="addToCart(assistantProduct(result))">Add to cart</button></div>
         </div>
       </article>

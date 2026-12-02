@@ -1,8 +1,8 @@
-import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, signal, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { timeout } from 'rxjs';
+import { timeout, Subscription } from 'rxjs';
 import { ProductService } from './services/product';
 import { Product } from './models/product';
 
@@ -15,6 +15,10 @@ type SuggestedProduct = { productId: number; productName?: string; distance?: nu
 type SortMode = 'featured' | 'priceLow' | 'priceHigh' | 'name' | 'stock';
 type Page = 'shop' | 'favorites' | 'orders' | 'assistant';
 type AssistantResult = { productId: number; productName: string; description: string; price: number; stockQuantity: number; distance: number; clusterName: string | null; reason: string };
+
+type AdaptiveRow = AssistantResult & { reasons?: string[] };
+type FeedbackRow = { productId: number; productName: string; feedbackType: 'LIKE' | 'DISLIKE' };
+type PreferenceProfile = { purchasedProducts: number; likedProducts: number; dislikedProducts: number; favoriteClusters: string[]; clusterPreferences: Record<string, number> };
 
 @Component({
   selector: 'app-root', standalone: true, imports: [CommonModule, FormsModule],
@@ -62,6 +66,7 @@ export class App implements OnInit, OnDestroy {
       description: row.description, price: row.price, stockQuantity: row.stockQuantity } as Product);
   }
 
+  private cdr = inject(ChangeDetectorRef);
   private http = inject(HttpClient);
   private productsApi = inject(ProductService);
   products: DisplayProduct[] = [];
@@ -121,6 +126,8 @@ export class App implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.assistantRequest?.unsubscribe();
+    this.preferenceRequests.unsubscribe();
+    this.feedbackWrite?.unsubscribe();
     if (this.successTimer) clearTimeout(this.successTimer);
     if (this.errorTimer) clearTimeout(this.errorTimer);
   }
@@ -146,6 +153,7 @@ export class App implements OnInit, OnDestroy {
           if (row?.name) this.metadata.set(row.name.trim().toLowerCase(), row);
         });
         this.products = this.products.map(p => this.decorate(p));
+        this.cdr.markForCheck();
       },
       error: () => console.info('Optional category metadata unavailable; using product names.')
     });
@@ -153,6 +161,8 @@ export class App implements OnInit, OnDestroy {
       next: rows => {
         this.customers = Array.isArray(rows) ? rows : [];
         if (this.customers.length && this.selectedUserId === null) this.selectedUserId = this.customers[0].id;
+        this.cdr.markForCheck();
+        if (this.page === 'favorites') this.loadPersonalized();
       },
       error: () => { this.customers = []; }
     });
@@ -160,16 +170,18 @@ export class App implements OnInit, OnDestroy {
 
   loadProducts(): void {
     this.loading = true;
-    this.productsApi.getProducts().subscribe({
+    this.productsApi.getProducts().pipe(timeout(30000)).subscribe({
       next: rows => {
         this.products = (Array.isArray(rows) ? rows : []).map(p => this.decorate(p));
         this.syncCartWithStock();
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: err => {
         console.error('Product API failed', err);
         this.errorMessage = 'Products could not be loaded. Please refresh the page.';
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -267,7 +279,7 @@ export class App implements OnInit, OnDestroy {
   showPage(page: Page): void {
     this.page = page; this.errorMessage = '';
     if (page === 'orders') this.loadOrders();
-    if (page === 'favorites') this.loadPersonalized();
+    if (page === 'favorites' || page === 'assistant') this.loadPersonalized();
   }
   addToCart(p: DisplayProduct): void {
     const line = this.cart.find(l => l.product.id === p.id);
@@ -311,6 +323,7 @@ export class App implements OnInit, OnDestroy {
 
         this.similar = Array.from(new Map(matched.map(item => [item.id, item])).values()).slice(0, 6);
         this.similarLoading = false;
+        this.cdr.markForCheck();
 
         console.log('Similar API results:', suggestions.length, 'Matched catalog products:', this.similar.length);
 
@@ -325,41 +338,90 @@ export class App implements OnInit, OnDestroy {
       error: err => {
         console.error('Similar products request failed:', err);
         this.similarLoading = false;
+        this.cdr.markForCheck();
         this.similarMessage = 'Related products are temporarily unavailable.';
       }
     });
   }
   closeSimilar(): void { this.selectedProduct = null; }
+  recommendationMode: 'adaptive' | 'original' = 'adaptive';
+  readonly adaptiveRows = signal<AdaptiveRow[]>([]);
+  readonly profile = signal<PreferenceProfile | null>(null);
+  readonly feedbackRows = signal<FeedbackRow[]>([]);
+  readonly feedbackBusy = signal(false);
+  readonly preferenceError = signal('');
+  private preferenceRequests = new Subscription();
+  private feedbackWrite?: Subscription;
+
+  changeCustomer(id: number | null): void {
+    this.selectedUserId = id;
+    this.loadPersonalized();
+  }
+  changeMode(mode: 'adaptive' | 'original'): void {
+    this.recommendationMode = mode;
+    this.loadPersonalized();
+  }
   loadPersonalized(): void {
+    this.preferenceRequests.unsubscribe();
+    this.preferenceRequests = new Subscription();
     this.personalized = [];
-    if (this.selectedUserId === null) {
+    this.adaptiveRows.set([]);
+    this.profile.set(null);
+    this.feedbackRows.set([]);
+    this.preferenceError.set('');
+    this.recommendationLoading = false;
+    this.recommendationMessage = '';
+    const id = this.selectedUserId;
+    if (id === null) {
       this.recommendationMessage = 'Select a customer to see suggestions.';
+      this.cdr.markForCheck();
       return;
     }
     this.recommendationLoading = true;
-    this.recommendationMessage = '';
-
-    this.http.get<SuggestedProduct[]>(`/api/recommendations/users/${this.selectedUserId}?limit=8`).subscribe({
+    const mode = this.recommendationMode;
+    const endpoint = mode === 'adaptive' ? 'adaptive' : 'recommendations';
+    this.preferenceRequests.add(this.http.get<AdaptiveRow[]>(`/api/${endpoint}/users/${id}?limit=8`).pipe(timeout(30000)).subscribe({
       next: rows => {
-        const suggestions = Array.isArray(rows) ? rows : [];
-        const matched = suggestions
-          .map(row => this.matchSuggestedProduct(row))
-          .filter((item): item is DisplayProduct => item !== undefined);
-        this.personalized = Array.from(new Map(matched.map(item => [item.id, item])).values());
+        const valid = Array.isArray(rows) ? rows : [];
+        this.adaptiveRows.set(mode === 'adaptive' ? valid : []);
+        this.personalized = valid.map(row => this.decorate({id: row.productId, name: row.productName, description: row.description, price: row.price, stockQuantity: row.stockQuantity} as Product));
         this.recommendationLoading = false;
-        if (!this.personalized.length) {
-          this.recommendationMessage = suggestions.length
-            ? 'Suggested products were found, but they are not available in the current store catalog.'
-            : 'No suggestions yet. Place an order for this customer, then try again.';
-        }
-      },
-      error: err => {
-        console.error('Personalized recommendations request failed:', err);
+        this.recommendationMessage = valid.length ? '' : 'No suggestions yet. Try the Shopping Assistant or place an order.';
+        this.cdr.markForCheck();
+      }, error: () => {
         this.recommendationLoading = false;
-        this.recommendationMessage = 'Suggestions are not available for this customer yet.';
+        this.recommendationMessage = 'Recommendations are temporarily unavailable.';
+        this.cdr.markForCheck();
       }
+    }));
+    this.preferenceRequests.add(this.http.get<PreferenceProfile>(`/api/adaptive/users/${id}/profile`).pipe(timeout(30000)).subscribe({next: row => this.profile.set(row), error: () => this.preferenceError.set('Unable to load shopping profile.')}));
+    this.preferenceRequests.add(this.http.get<FeedbackRow[]>(`/api/feedback/users/${id}`).pipe(timeout(30000)).subscribe({next: rows => this.feedbackRows.set(Array.isArray(rows) ? rows : []), error: () => this.preferenceError.set('Unable to load saved preferences.')}));
+  }
+  reasonsFor(id: number): string[] {
+    return this.adaptiveRows().find(row => Number(row.productId) === Number(id))?.reasons || [];
+  }
+  feedbackFor(id: number): string {
+    return this.feedbackRows().find(row => Number(row.productId) === Number(id))?.feedbackType || '';
+  }
+  saveFeedback(productId: number, feedbackType: 'LIKE' | 'DISLIKE'): void {
+    const userId = this.selectedUserId;
+    if (userId === null || this.feedbackBusy()) return;
+    this.feedbackBusy.set(true);
+    this.feedbackWrite = this.http.post<FeedbackRow>('/api/feedback', {userId, productId, feedbackType}).pipe(timeout(30000)).subscribe({
+      next: () => { this.feedbackBusy.set(false); this.message = 'Preference saved.'; if (this.selectedUserId === userId) this.loadPersonalized(); },
+      error: () => { this.feedbackBusy.set(false); this.errorMessage = 'Could not confirm preference. Refresh before trying again.'; }
     });
   }
+  removeFeedback(productId: number): void {
+    const userId = this.selectedUserId;
+    if (userId === null || this.feedbackBusy()) return;
+    this.feedbackBusy.set(true);
+    this.feedbackWrite = this.http.delete(`/api/feedback/users/${userId}/products/${productId}`).pipe(timeout(30000)).subscribe({
+      next: () => { this.feedbackBusy.set(false); this.message = 'Preference removed.'; if (this.selectedUserId === userId) this.loadPersonalized(); },
+      error: () => { this.feedbackBusy.set(false); this.errorMessage = 'Could not confirm removal. Refresh before trying again.'; }
+    });
+  }
+
   checkout(): void {
     if (this.selectedUserId === null) { this.errorMessage = 'Please select a customer before checkout.'; return; }
     if (!this.cart.length || this.working) return;
@@ -368,19 +430,19 @@ export class App implements OnInit, OnDestroy {
     const payload = { userId: this.selectedUserId, items: this.cart.map(l => ({ productId: l.product.id, quantity: l.quantity })) };
     this.http.post<OrderSummary>('/api/orders', payload).subscribe({
       next: order => {
-        this.lastOrder = order; this.cart = []; this.persistCart(); this.working = false;
+        this.lastOrder = order; this.cart = []; this.persistCart(); this.working = false; this.cdr.markForCheck();
         this.message = `Order #${order.orderId} placed successfully!`;
         this.loadProducts(); this.showPage('orders');
       },
       error: err => {
-        this.working = false;
+        this.working = false; this.cdr.markForCheck();
         this.errorMessage = typeof err?.error === 'string' ? err.error : (err?.error?.message || 'Checkout failed. Please check your customer and stock.');
       }
     });
   }
   loadOrders(): void {
     this.http.get<OrderSummary[]>('/api/orders').subscribe({
-      next: rows => { this.orders = (Array.isArray(rows) ? rows : []).sort((a,b) => b.orderId - a.orderId); },
+      next: rows => { this.orders = (Array.isArray(rows) ? rows : []).sort((a,b) => b.orderId - a.orderId); this.cdr.markForCheck(); },
       error: () => { this.errorMessage = 'Order history is temporarily unavailable.'; }
     });
   }
