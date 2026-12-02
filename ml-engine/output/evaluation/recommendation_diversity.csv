@@ -1,0 +1,4 @@
+userId,algorithm,productsReturned,productsWithClusters,missingClusterAssignments,uniqueClusters,clusterCoverage,clusterEntropy,dominantClusterShare
+1,Adaptive AI,8,8,0,2,0.2222222222222222,0.5435644431995964,0.875
+1,Original AI,8,8,0,2,0.2222222222222222,1.0,0.5
+1,Traditional,8,8,0,2,0.2222222222222222,0.8112781244591328,0.75

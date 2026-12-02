@@ -1,0 +1,2 @@
+userId,feedbackProduct,recommendationsBefore,recommendationsAfter,newProducts,removedProducts,jaccardOverlap,recommendationChangeRate,gamingProductsBefore,gamingProductsAfter,gamingPreferenceBefore,gamingPreferenceAfter,feedbackRestored
+1,Gaming Monitor,8,8,7,7,0.06666666666666667,0.9333333333333333,0,7,0.0,0.4,True

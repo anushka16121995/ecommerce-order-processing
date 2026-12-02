@@ -1,0 +1,4 @@
+userId,algorithm,productsReturned,relevantProducts,highlyRelevantProducts,precisionAt8,pooledRecallAt8,pooledNdcgAt8,highRelevanceRate,averageRelevance
+1,Adaptive AI,8,8,7,1.0,0.5,0.9437905104960762,0.875,1.875
+1,Original AI,8,7,4,0.875,0.4375,0.539091453516583,0.5,1.375
+1,Traditional,8,4,0,0.5,0.25,0.1831028671221005,0.0,0.5
