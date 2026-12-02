@@ -1,4 +1,8 @@
+
 package com.example.ecommerce.exception;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +16,10 @@ import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger logger =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidationException(
@@ -105,6 +113,12 @@ public class GlobalExceptionHandler {
             Exception exception
     ) {
 
+        // Log the actual exception and its complete stack trace.
+        logger.error(
+                "An unexpected error occurred while processing the request",
+                exception
+        );
+
         ApiErrorResponse response =
                 new ApiErrorResponse(
                         LocalDateTime.now(),
@@ -117,6 +131,4 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(response);
     }
-
-
 }
