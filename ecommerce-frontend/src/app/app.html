@@ -4,6 +4,7 @@
     <nav>
       <button [class.active]="page === 'shop'" (click)="showPage('shop')">Shop</button>
       <button [class.active]="page === 'favorites'" (click)="showPage('favorites')">Recommended</button>
+      <button [class.active]="page === 'assistant'" (click)="showPage('assistant')">Shopping Assistant</button>
       <button [class.active]="page === 'orders'" (click)="showPage('orders')">My Orders</button>
     </nav>
     <button class="cart-link" (click)="showPage('shop')">🛒 Cart <span>{{ cartCount }}</span></button>
@@ -109,6 +110,47 @@
     <div class="grid recommendations">@for (p of personalized; track p.id) {
       <article class="product-card"><div class="image-area"><img [src]="p.image" [alt]="p.name" /></div><div class="card-body"><span class="product-code">{{ p.category }}</span><h3>{{ p.name }}</h3><p>{{ p.description }}</p><div class="price-row"><strong>{{ p.price | currency:'USD' }}</strong></div><div class="card-buttons"><button class="secondary" (click)="openDetails(p)">Details</button><button class="secondary" (click)="openSimilar(p)">Similar</button><button class="primary" [disabled]="p.stockQuantity === 0" (click)="addToCart(p); showPage('shop')">Add to cart</button></div></div></article>
       }</div>
+  </section>
+  }
+
+  @if (page === 'assistant') {
+  <section class="inner assistant-page">
+    <span class="eyebrow dark">PERSONAL SHOPPING</span>
+    <h1>Find the right products for you</h1>
+    <p>Describe what you need and we will find matching products in your budget.</p>
+    <form class="assistant-form" (ngSubmit)="searchAssistant()">
+      <label class="field-label" for="assistant-query">What are you looking for?</label>
+      <textarea class="input" id="assistant-query" name="assistantQuery" [(ngModel)]="assistantQuery" rows="3" maxlength="1000" required placeholder="Wireless headphones for running and exercising"></textarea>
+      <div class="assistant-options">
+        <div><label class="field-label" for="assistant-budget">Maximum budget ($, optional)</label><input class="input" id="assistant-budget" name="assistantBudget" type="number" min="0" step="0.01" [(ngModel)]="assistantBudget" /></div>
+        <div><label class="field-label" for="assistant-limit">Number of suggestions</label><select class="input" id="assistant-limit" name="assistantLimit" [(ngModel)]="assistantLimit"><option [ngValue]="4">4</option><option [ngValue]="6">6</option><option [ngValue]="8">8</option><option [ngValue]="12">12</option></select></div>
+      </div>
+      <div class="assistant-prompts">
+        @for (prompt of ['Gaming setup', 'Work from home equipment', 'Fitness accessories', 'Smart home devices']; track prompt) {
+        <button type="button" class="secondary" (click)="assistantQuery = prompt">{{ prompt }}</button>
+        }
+      </div>
+      <button class="primary" type="submit" [disabled]="assistantLoading() || !assistantQuery.trim()">{{ assistantLoading() ? 'Finding products...' : 'Find products for me' }}</button>
+    </form>
+    @if (assistantLoading()) { <div class="empty" role="status">Finding products that match your requirements...</div> }
+    @if (assistantError()) { <div class="empty" role="alert">{{ assistantError() }}</div> }
+    @if (assistantSearched() && !assistantLoading() && !assistantError()) {
+    <h2>{{ assistantResults().length }} suggestions for you</h2>
+    @if (!assistantResults().length) { <div class="empty">No available products match your budget. Try changing your requirements.</div> }
+    <div class="grid recommendations assistant-results">
+      @for (result of assistantResults(); track result.productId) {
+      <article class="product-card">
+        <div class="image-area"><img [src]="assistantProduct(result).image" [alt]="result.productName" loading="lazy" /></div>
+        <div class="card-body">
+          <h3>{{ result.productName }}</h3><p>{{ result.description }}</p>
+          <div class="price-row"><strong>{{ result.price | currency:'USD' }}</strong><span>In stock</span></div>
+          <div class="assistant-reason"><strong>Why this product?</strong><div>{{ result.reason }}</div></div>
+          <div class="card-buttons"><button class="secondary" (click)="openDetails(assistantProduct(result))">Details</button><button class="primary" (click)="addToCart(assistantProduct(result))">Add to cart</button></div>
+        </div>
+      </article>
+      }
+    </div>
+    }
   </section>
   }
 

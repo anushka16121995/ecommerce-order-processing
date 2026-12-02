@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { timeout } from 'rxjs';
 import { ProductService } from './services/product';
 import { Product } from './models/product';
 
@@ -12,13 +13,55 @@ type Customer = { id: number; name: string; email: string };
 type OrderSummary = { orderId: number; userId: number; status: string; totalAmount: number; createdAt: string; items: unknown[] };
 type SuggestedProduct = { productId: number; productName?: string; distance?: number };
 type SortMode = 'featured' | 'priceLow' | 'priceHigh' | 'name' | 'stock';
-type Page = 'shop' | 'favorites' | 'orders';
+type Page = 'shop' | 'favorites' | 'orders' | 'assistant';
+type AssistantResult = { productId: number; productName: string; description: string; price: number; stockQuantity: number; distance: number; clusterName: string | null; reason: string };
 
 @Component({
   selector: 'app-root', standalone: true, imports: [CommonModule, FormsModule],
   templateUrl: './app.html', styleUrl: './app.scss'
 })
 export class App implements OnInit, OnDestroy {
+  assistantQuery = '';
+  assistantBudget: number | null = null;
+  assistantLimit = 6;
+  readonly assistantLoading = signal(false);
+  readonly assistantResults = signal<AssistantResult[]>([]);
+  readonly assistantError = signal('');
+  readonly assistantSearched = signal(false);
+  private assistantRequest?: import('rxjs').Subscription;
+
+  searchAssistant(): void {
+    const query = this.assistantQuery.trim();
+    if (!query || this.assistantLoading()) return;
+    const budget = this.assistantBudget;
+    if (budget !== null && (!Number.isFinite(budget) || budget < 0)) {
+      this.assistantError.set('Enter a valid maximum budget.');
+      return;
+    }
+    this.assistantLoading.set(true);
+    this.assistantError.set('');
+    this.assistantResults.set([]);
+    this.assistantSearched.set(true);
+    this.assistantRequest = this.http.post<AssistantResult[]>('/api/assistant/search', {
+      query, maxBudget: budget, limit: Number(this.assistantLimit)
+    }).pipe(timeout(60000)).subscribe({
+      next: rows => {
+        this.assistantResults.set(Array.isArray(rows) ? rows : []);
+        this.assistantLoading.set(false);
+      },
+      error: err => {
+        console.error('Shopping assistant request failed', err);
+        this.assistantError.set('Unable to find products right now. Please try again.');
+        this.assistantLoading.set(false);
+      }
+    });
+  }
+
+  assistantProduct(row: AssistantResult): DisplayProduct {
+    return this.decorate({ id: row.productId, name: row.productName,
+      description: row.description, price: row.price, stockQuantity: row.stockQuantity } as Product);
+  }
+
   private http = inject(HttpClient);
   private productsApi = inject(ProductService);
   products: DisplayProduct[] = [];
@@ -77,6 +120,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.assistantRequest?.unsubscribe();
     if (this.successTimer) clearTimeout(this.successTimer);
     if (this.errorTimer) clearTimeout(this.errorTimer);
   }

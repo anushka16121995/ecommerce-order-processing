@@ -55,3 +55,16 @@
   .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
   .notice { top: 110px; right: 12px; }
 }
+
+/* Shopping assistant */
+.assistant-page{margin:24px auto 48px}
+.assistant-form{background:white;border:1px solid #e7ebf3;border-radius:14px;padding:18px;max-width:850px;margin-bottom:22px}
+.assistant-form .field-label{margin:8px 0}
+.assistant-form textarea{resize:vertical;min-height:80px}
+.assistant-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.assistant-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.assistant-reason{background:#f3f1ff;border-radius:8px;padding:10px;font-size:12px;line-height:1.5;color:#5145a4;margin:10px 0}
+.assistant-results .card-body{display:flex;flex-direction:column;flex:1}
+.assistant-results .product-card{display:flex;flex-direction:column}
+.assistant-results .card-buttons{margin-top:auto}
+@media(max-width:750px){.header nav{flex-wrap:wrap}.assistant-options{grid-template-columns:1fr}}
