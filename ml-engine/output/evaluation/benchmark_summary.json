@@ -1,0 +1,41 @@
+[
+  {
+    "api": "Original Recommendations",
+    "totalRequests": 50,
+    "successfulRequests": 50,
+    "failedRequests": 0,
+    "successRate": 100.0,
+    "averageMs": 247.91260400786996,
+    "minimumMs": 110.1596001535654,
+    "maximumMs": 3550.5395997315645,
+    "medianMs": 172.65525017865002,
+    "p95Ms": 249.6601801598444,
+    "averageProductsReturned": 8.0
+  },
+  {
+    "api": "Adaptive Recommendations",
+    "totalRequests": 50,
+    "successfulRequests": 50,
+    "failedRequests": 0,
+    "successRate": 100.0,
+    "averageMs": 99.7940740082413,
+    "minimumMs": 54.63000014424324,
+    "maximumMs": 442.72679975256324,
+    "medianMs": 89.93244986049831,
+    "p95Ms": 166.33121522609144,
+    "averageProductsReturned": 8.0
+  },
+  {
+    "api": "Shopping Assistant",
+    "totalRequests": 50,
+    "successfulRequests": 50,
+    "failedRequests": 0,
+    "successRate": 100.0,
+    "averageMs": 421.60082399845123,
+    "minimumMs": 153.4311999566853,
+    "maximumMs": 10078.834199812263,
+    "medianMs": 206.3164000865072,
+    "p95Ms": 400.14917496591767,
+    "averageProductsReturned": 8.0
+  }
+]

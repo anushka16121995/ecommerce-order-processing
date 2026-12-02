@@ -1,0 +1,9 @@
+userId,algorithm,rank,productId,productName,price,validAvailableProduct
+1,Traditional,1,10,Wireless Gaming Mouse,49.99,True
+1,Traditional,2,15,Demo Wireless Gaming Headset,79.99,True
+1,Traditional,3,49,Elite Gaming Mouse,97.99,True
+1,Traditional,4,91,Essential Gaming Controller,31.99,True
+1,Traditional,5,92,Plus Gaming Monitor,49.99,True
+1,Traditional,6,93,Pro Gaming Keyboard,67.99,True
+1,Traditional,7,94,Essential Gaming Chair,103.99,True
+1,Traditional,8,95,Plus Gaming Headset,52.99,True

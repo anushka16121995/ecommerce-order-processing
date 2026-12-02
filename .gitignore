@@ -49,3 +49,9 @@ target/
 # IntelliJ
 .idea/
 *.iml
+
+# Research customer data and temporary backups
+ml-engine/output/evaluation/evaluation_customers.json
+ml-engine/output/evaluation/feedback_experiment_backup.json
+ml-engine/output/evaluation/feedback_impact.json
+ml-engine/output/evaluation/relevance_labels_backup.csv

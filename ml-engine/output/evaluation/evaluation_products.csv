@@ -1,0 +1,128 @@
+id,name,description,price,stockQuantity
+4,Mechanical Keyboard,RGB mechanical keyboard,129.99,35
+5,Gaming Monitor,27 inch 144Hz gaming monitor,299.99,12
+6,Portable Bluetooth Speaker,Wireless portable speaker with Bluetooth audio,59.99,14
+7,Basic Desk Lamp,Small LED lamp for office desk,29.99,9
+8,Wireless Gaming Controller,Bluetooth game controller for PC gaming,49.99,7
+10,Wireless Gaming Mouse,Bluetooth gaming mouse with programmable buttons and RGB lighting,49.99,20
+12,USB-C Wireless Keyboard,Compact wireless keyboard for laptops and tablets,44.99,12
+15,Demo Wireless Gaming Headset,Bluetooth gaming headset with surround sound and noise isolation,79.99,25
+16,Essential Wireless Headphones,"Essential Wireless Headphones for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",19.99,19
+17,Plus Noise Cancelling Headphones,"Plus Noise Cancelling Headphones for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",37.99,26
+18,Pro Bluetooth Speaker,"Pro Bluetooth Speaker for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",55.99,33
+19,Elite Studio Headphones,"Elite Studio Headphones for audio, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in audio.",73.99,40
+20,Essential Wireless Earbuds,"Essential Wireless Earbuds for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",91.99,47
+21,Plus Soundbar,"Plus Soundbar for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",40.99,54
+22,Pro Portable Speaker,"Pro Portable Speaker for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",58.99,12
+23,Elite USB Microphone,"Elite USB Microphone for audio, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in audio.",76.99,19
+24,Essential Gaming Headset,"Essential Gaming Headset for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",94.99,26
+25,Plus Hi-Fi Earbuds,"Plus Hi-Fi Earbuds for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",112.99,33
+26,Pro Conference Speaker,"Pro Conference Speaker for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",61.99,40
+27,Elite Sports Earbuds,"Elite Sports Earbuds for audio, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in audio.",79.99,47
+28,Essential Desktop Speakers,"Essential Desktop Speakers for audio, featuring Bluetooth 5.3 and reliable everyday performance. Ideal for shoppers interested in audio.",97.99,54
+29,Plus Podcast Microphone,"Plus Podcast Microphone for audio, featuring active noise cancellation and reliable everyday performance. Ideal for shoppers interested in audio.",115.99,12
+30,Pro Over-Ear Headphones,"Pro Over-Ear Headphones for audio, featuring premium sound and reliable everyday performance. Ideal for shoppers interested in audio.",133.99,19
+31,Essential Ultrabook Laptop,"Essential Ultrabook Laptop for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",31.99,26
+32,Plus Gaming Laptop,"Plus Gaming Laptop for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",49.99,33
+33,Pro Student Laptop,"Pro Student Laptop for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",67.99,40
+34,Elite Business Laptop,"Elite Business Laptop for laptops & tablets, featuring all-day productivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",85.99,47
+35,Essential Convertible Laptop,"Essential Convertible Laptop for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",103.99,54
+36,Plus Android Tablet,"Plus Android Tablet for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",52.99,12
+37,Pro Drawing Tablet,"Pro Drawing Tablet for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",70.99,19
+38,Elite Compact Tablet,"Elite Compact Tablet for laptops & tablets, featuring all-day productivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",88.99,26
+39,Essential Laptop Dock,"Essential Laptop Dock for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",106.99,33
+40,Plus Laptop Stand,"Plus Laptop Stand for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",124.99,40
+41,Pro USB-C Hub,"Pro USB-C Hub for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",73.99,47
+42,Elite Portable Monitor,"Elite Portable Monitor for laptops & tablets, featuring all-day productivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",91.99,54
+43,Essential Tablet Keyboard,"Essential Tablet Keyboard for laptops & tablets, featuring lightweight design and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",109.99,12
+44,Plus Laptop Sleeve,"Plus Laptop Sleeve for laptops & tablets, featuring high-resolution display and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",127.99,19
+45,Pro Laptop Charger,"Pro Laptop Charger for laptops & tablets, featuring USB-C connectivity and reliable everyday performance. Ideal for shoppers interested in laptops & tablets.",145.99,26
+46,Essential Mechanical Keyboard,"Essential Mechanical Keyboard for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",43.99,33
+47,Plus Ergonomic Mouse,"Plus Ergonomic Mouse for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",61.99,40
+48,Pro Wireless Mouse,"Pro Wireless Mouse for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",79.99,47
+49,Elite Gaming Mouse,"Elite Gaming Mouse for keyboards & mice, featuring durable construction and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",97.99,54
+50,Essential Compact Keyboard,"Essential Compact Keyboard for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",115.99,12
+51,Plus RGB Keyboard,"Plus RGB Keyboard for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",64.99,19
+52,Pro Vertical Mouse,"Pro Vertical Mouse for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",82.99,26
+53,Elite Keyboard Mouse Combo,"Elite Keyboard Mouse Combo for keyboards & mice, featuring durable construction and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",100.99,33
+54,Essential Trackball Mouse,"Essential Trackball Mouse for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",118.99,40
+55,Plus Low Profile Keyboard,"Plus Low Profile Keyboard for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",136.99,47
+56,Pro Bluetooth Keyboard,"Pro Bluetooth Keyboard for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",85.99,54
+57,Elite Silent Mouse,"Elite Silent Mouse for keyboards & mice, featuring durable construction and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",103.99,12
+58,Essential Numeric Keypad,"Essential Numeric Keypad for keyboards & mice, featuring wireless connectivity and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",121.99,19
+59,Plus Gaming Mouse Pad,"Plus Gaming Mouse Pad for keyboards & mice, featuring ergonomic comfort and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",139.99,26
+60,Pro Keyboard Wrist Rest,"Pro Keyboard Wrist Rest for keyboards & mice, featuring responsive controls and reliable everyday performance. Ideal for shoppers interested in keyboards & mice.",157.99,33
+61,Essential Smartphone,"Essential Smartphone for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",55.99,40
+62,Plus Phone Case,"Plus Phone Case for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",73.99,47
+63,Pro Wireless Charger,"Pro Wireless Charger for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",91.99,54
+64,Elite Power Bank,"Elite Power Bank for phones & accessories, featuring universal compatibility and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",109.99,12
+65,Essential Fast Charger,"Essential Fast Charger for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",127.99,19
+66,Plus Magnetic Phone Mount,"Plus Magnetic Phone Mount for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",76.99,26
+67,Pro USB-C Cable,"Pro USB-C Cable for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",94.99,33
+68,Elite Screen Protector,"Elite Screen Protector for phones & accessories, featuring universal compatibility and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",112.99,40
+69,Essential Phone Tripod,"Essential Phone Tripod for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",130.99,47
+70,Plus Charging Station,"Plus Charging Station for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",148.99,54
+71,Pro Car Charger,"Pro Car Charger for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",97.99,12
+72,Elite Phone Grip,"Elite Phone Grip for phones & accessories, featuring universal compatibility and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",115.99,19
+73,Essential Bluetooth Tracker,"Essential Bluetooth Tracker for phones & accessories, featuring fast charging and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",133.99,26
+74,Plus Selfie Stick,"Plus Selfie Stick for phones & accessories, featuring portable design and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",151.99,33
+75,Pro Phone Camera Lens,"Pro Phone Camera Lens for phones & accessories, featuring daily protection and reliable everyday performance. Ideal for shoppers interested in phones & accessories.",169.99,40
+76,Essential Mirrorless Camera,"Essential Mirrorless Camera for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",19.99,47
+77,Plus Action Camera,"Plus Action Camera for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",37.99,54
+78,Pro Instant Camera,"Pro Instant Camera for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",55.99,12
+79,Elite Digital Camera,"Elite Digital Camera for cameras, featuring easy setup and reliable everyday performance. Ideal for shoppers interested in cameras.",73.99,19
+80,Essential Webcam,"Essential Webcam for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",91.99,26
+81,Plus Camera Lens,"Plus Camera Lens for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",40.99,33
+82,Pro Camera Tripod,"Pro Camera Tripod for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",58.99,40
+83,Elite Ring Light,"Elite Ring Light for cameras, featuring easy setup and reliable everyday performance. Ideal for shoppers interested in cameras.",76.99,47
+84,Essential Camera Bag,"Essential Camera Bag for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",94.99,54
+85,Plus Memory Card,"Plus Memory Card for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",112.99,12
+86,Pro Camera Stabilizer,"Pro Camera Stabilizer for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",61.99,19
+87,Elite Camera Flash,"Elite Camera Flash for cameras, featuring easy setup and reliable everyday performance. Ideal for shoppers interested in cameras.",79.99,26
+88,Essential Video Light,"Essential Video Light for cameras, featuring sharp image quality and reliable everyday performance. Ideal for shoppers interested in cameras.",97.99,33
+89,Plus Camera Battery,"Plus Camera Battery for cameras, featuring compact travel design and reliable everyday performance. Ideal for shoppers interested in cameras.",115.99,40
+90,Pro Lens Filter,"Pro Lens Filter for cameras, featuring creative photography and reliable everyday performance. Ideal for shoppers interested in cameras.",133.99,47
+91,Essential Gaming Controller,"Essential Gaming Controller for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",31.99,54
+92,Plus Gaming Monitor,"Plus Gaming Monitor for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",49.99,12
+93,Pro Gaming Keyboard,"Pro Gaming Keyboard for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",67.99,19
+94,Essential Gaming Chair,"Essential Gaming Chair for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",103.99,33
+95,Plus Gaming Headset,"Plus Gaming Headset for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",52.99,40
+96,Pro RGB Desk Light,"Pro RGB Desk Light for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",70.99,47
+97,Elite Console Dock,"Elite Console Dock for gaming, featuring comfortable sessions and reliable everyday performance. Ideal for shoppers interested in gaming.",88.99,54
+98,Essential Controller Charging Stand,"Essential Controller Charging Stand for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",106.99,12
+99,Plus Gaming Desk Mat,"Plus Gaming Desk Mat for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",124.99,19
+100,Pro Streaming Capture Card,"Pro Streaming Capture Card for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",73.99,26
+101,Elite Gaming Microphone,"Elite Gaming Microphone for gaming, featuring comfortable sessions and reliable everyday performance. Ideal for shoppers interested in gaming.",91.99,33
+102,Essential VR Headset Strap,"Essential VR Headset Strap for gaming, featuring low latency and reliable everyday performance. Ideal for shoppers interested in gaming.",109.99,40
+103,Plus Console Storage Case,"Plus Console Storage Case for gaming, featuring immersive gameplay and reliable everyday performance. Ideal for shoppers interested in gaming.",127.99,47
+104,Pro Gaming Speaker,"Pro Gaming Speaker for gaming, featuring customizable RGB and reliable everyday performance. Ideal for shoppers interested in gaming.",145.99,54
+105,Essential Smart Bulb,"Essential Smart Bulb for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",43.99,12
+106,Plus Smart Plug,"Plus Smart Plug for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",61.99,19
+107,Pro Security Camera,"Pro Security Camera for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",79.99,26
+108,Elite Smart Doorbell,"Elite Smart Doorbell for smart home, featuring energy efficiency and reliable everyday performance. Ideal for shoppers interested in smart home.",97.99,33
+109,Essential Smart Thermostat,"Essential Smart Thermostat for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",115.99,40
+110,Plus Wi-Fi Router,"Plus Wi-Fi Router for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",64.99,47
+111,Pro Smart Speaker,"Pro Smart Speaker for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",82.99,54
+112,Elite Smart Light Strip,"Elite Smart Light Strip for smart home, featuring energy efficiency and reliable everyday performance. Ideal for shoppers interested in smart home.",100.99,12
+113,Essential Smart Sensor,"Essential Smart Sensor for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",118.99,19
+114,Plus Smart Lock,"Plus Smart Lock for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",136.99,26
+115,Pro Robot Vacuum,"Pro Robot Vacuum for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",85.99,33
+116,Elite Smart Display,"Elite Smart Display for smart home, featuring energy efficiency and reliable everyday performance. Ideal for shoppers interested in smart home.",103.99,40
+117,Essential Smart Switch,"Essential Smart Switch for smart home, featuring app control and reliable everyday performance. Ideal for shoppers interested in smart home.",121.99,47
+118,Plus Home Hub,"Plus Home Hub for smart home, featuring easy automation and reliable everyday performance. Ideal for shoppers interested in smart home.",139.99,54
+119,Pro Air Quality Monitor,"Pro Air Quality Monitor for smart home, featuring Wi-Fi connectivity and reliable everyday performance. Ideal for shoppers interested in smart home.",157.99,12
+120,Essential Fitness Tracker,"Essential Fitness Tracker for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",55.99,19
+121,Plus Smartwatch,"Plus Smartwatch for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",73.99,26
+122,Pro Running Earbuds,"Pro Running Earbuds for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",91.99,33
+123,Elite Heart Rate Monitor,"Elite Heart Rate Monitor for fitness & wearables, featuring everyday wellness and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",109.99,40
+124,Essential Smart Scale,"Essential Smart Scale for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",127.99,47
+125,Plus Sports Watch,"Plus Sports Watch for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",76.99,54
+126,Pro Fitness Band,"Pro Fitness Band for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",94.99,12
+127,Elite Workout Timer,"Elite Workout Timer for fitness & wearables, featuring everyday wellness and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",112.99,19
+128,Essential Cycling Computer,"Essential Cycling Computer for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",130.99,26
+129,Plus Activity Tracker,"Plus Activity Tracker for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",148.99,33
+130,Pro Smart Jump Rope,"Pro Smart Jump Rope for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",97.99,40
+131,Elite Yoga Timer,"Elite Yoga Timer for fitness & wearables, featuring everyday wellness and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",115.99,47
+132,Essential Sleep Tracker,"Essential Sleep Tracker for fitness & wearables, featuring activity tracking and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",133.99,54
+133,Plus Waterproof Earbuds,"Plus Waterproof Earbuds for fitness & wearables, featuring comfortable fit and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",151.99,12
+134,Pro GPS Watch,"Pro GPS Watch for fitness & wearables, featuring long battery life and reliable everyday performance. Ideal for shoppers interested in fitness & wearables.",169.99,19

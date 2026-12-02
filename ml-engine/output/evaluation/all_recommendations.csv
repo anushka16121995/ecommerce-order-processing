@@ -1,0 +1,25 @@
+userId,algorithm,rank,productId,productName,price,validAvailableProduct
+1,Traditional,1,10,Wireless Gaming Mouse,49.99,True
+1,Traditional,2,15,Demo Wireless Gaming Headset,79.99,True
+1,Traditional,3,49,Elite Gaming Mouse,97.99,True
+1,Traditional,4,91,Essential Gaming Controller,31.99,True
+1,Traditional,5,92,Plus Gaming Monitor,49.99,True
+1,Traditional,6,93,Pro Gaming Keyboard,67.99,True
+1,Traditional,7,94,Essential Gaming Chair,103.99,True
+1,Traditional,8,95,Plus Gaming Headset,52.99,True
+1,Original AI,1,10,Wireless Gaming Mouse,49.99,True
+1,Original AI,2,15,Demo Wireless Gaming Headset,79.99,True
+1,Original AI,3,96,Pro RGB Desk Light,70.99,True
+1,Original AI,4,104,Pro Gaming Speaker,145.99,True
+1,Original AI,5,12,USB-C Wireless Keyboard,44.99,True
+1,Original AI,6,93,Pro Gaming Keyboard,67.99,True
+1,Original AI,7,51,Plus RGB Keyboard,64.99,True
+1,Original AI,8,56,Pro Bluetooth Keyboard,85.99,True
+1,Adaptive AI,1,16,Essential Wireless Headphones,19.99,True
+1,Adaptive AI,2,20,Essential Wireless Earbuds,91.99,True
+1,Adaptive AI,3,18,Pro Bluetooth Speaker,55.99,True
+1,Adaptive AI,4,21,Plus Soundbar,40.99,True
+1,Adaptive AI,5,22,Pro Portable Speaker,58.99,True
+1,Adaptive AI,6,25,Plus Hi-Fi Earbuds,112.99,True
+1,Adaptive AI,7,10,Wireless Gaming Mouse,49.99,True
+1,Adaptive AI,8,26,Pro Conference Speaker,61.99,True
