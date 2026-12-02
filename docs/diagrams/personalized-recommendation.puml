@@ -1,0 +1,14 @@
+@startuml
+title ShopSphere - Purchase-history recommendation
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Read distinct purchased product IDs;
+:Fetch corresponding vectors;
+:Average purchase embeddings;
+:Query PostgreSQL for nearest products excluding purchased IDs;
+:Retrieve product details from MySQL;
+:Return ranked recommendations;
+stop
+@enduml

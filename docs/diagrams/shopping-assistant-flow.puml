@@ -1,0 +1,14 @@
+@startuml
+title ShopSphere - Shopping assistant
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Receive natural-language query and optional budget;
+:Generate query embedding with Ollama;
+:Find semantically similar products;
+:Load product details and cluster names;
+:Filter invalid, unavailable and over-budget products;
+:Return limited results with explanations;
+stop
+@enduml

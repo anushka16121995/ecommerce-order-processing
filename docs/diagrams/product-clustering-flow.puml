@@ -1,0 +1,16 @@
+@startuml
+title ShopSphere - Offline product clustering
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Fetch product embeddings from REST API;
+:Validate unique products and vector dimensions;
+:Normalize vectors;
+:Fit K-Means for candidate K values 2 to 12;
+:Calculate silhouette scores and select best K;
+:Assign 9 clusters (observed score 0.1653);
+:Generate PCA visualization and CSV / JSON results;
+:Store named cluster assignments in PostgreSQL;
+stop
+@enduml

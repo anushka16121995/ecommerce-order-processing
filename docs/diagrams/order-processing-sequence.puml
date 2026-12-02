@@ -1,0 +1,34 @@
+@startuml
+title ShopSphere - Order processing
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+autonumber
+actor Customer
+participant Angular
+participant Controller
+participant OrderService as S
+database MySQL as DB
+queue Kafka
+Customer -> Angular : Checkout
+Angular -> Controller : POST /api/orders
+Controller -> S : createOrder
+S -> DB : Find user
+loop Each item
+ S -> DB : findByIdForUpdate
+ alt Insufficient stock or missing product
+  S --> Controller : Exception / rollback
+  Controller --> Angular : Error response
+  break Abort order
+  end
+ else Available
+  S -> S : Calculate total and reduce stock
+ end
+end
+S -> DB : Save order and items
+S -> Kafka : Publish OrderCreatedEvent
+note over S,Kafka: Publish occurs before transaction completion
+S -> DB : Commit transaction
+S --> Controller : OrderResponse
+Controller --> Angular : Order confirmation
+@enduml

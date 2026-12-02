@@ -1,0 +1,18 @@
+@startuml
+title ShopSphere - Research evaluation
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Capture catalog and customer recommendation snapshots;
+:Generate traditional category baseline;
+:Pool recommendations from three algorithms;
+:Assign synthetic relevance labels;
+:Compute Precision, pooled Recall and pooled NDCG;
+:Benchmark 50 sequential requests per API;
+:Compute cluster diversity;
+:Temporarily submit feedback and compare rankings;
+:Restore original feedback and verify;
+:Save CSV, JSON and charts;
+stop
+@enduml

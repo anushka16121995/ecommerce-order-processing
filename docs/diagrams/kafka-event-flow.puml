@@ -1,0 +1,28 @@
+@startuml
+title ShopSphere - Kafka event flow
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+component OrderService
+component ProductService
+queue "ecommerce-order-created" as Orders
+queue "ecommerce-product-embedding" as Emb
+queue "ecommerce-product-embedding-retry" as Retry
+queue "ecommerce-product-embedding-dlt" as DLT
+component "OrderCreatedConsumer" as C
+component "OrderNotificationConsumer" as N
+component "OrderFulfillmentConsumer" as F
+component "ProductEmbeddingConsumer" as E
+component "DLT handler (logging)" as H
+OrderService --> Orders
+Orders --> C : ecommerce-order-group
+Orders --> N : ecommerce-notification-group
+Orders --> F : ecommerce-fulfillment-group (source)
+ProductService --> Emb : UPSERT / DELETE
+Emb --> E
+E --> Retry : failure
+Retry --> E : retry after 2 seconds
+E --> DLT : attempts exhausted
+DLT --> H
+note bottom of E: 3 total attempts configured
+@enduml

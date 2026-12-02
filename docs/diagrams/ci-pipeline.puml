@@ -1,0 +1,19 @@
+@startuml
+title ShopSphere - Continuous integration
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Push or pull request to master;
+fork
+ :Set up Java 17;
+ :Maven clean verify;
+ :Upload backend JAR;
+fork again
+ :Set up Node.js 22.22.3;
+ :npm ci;
+ :npm run build;
+ :Upload frontend dist;
+end fork
+stop
+@enduml

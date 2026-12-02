@@ -1,0 +1,14 @@
+@startuml
+title ShopSphere - Product embedding synchronization
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Product change event or manual sync API;
+:Read product name and description from MySQL;
+:Call Ollama /api/embed using nomic-embed-text;
+:Generate 768-dimensional vector;
+:Upsert PostgreSQL product_embeddings by product ID;
+:For DELETE events remove embedding instead;
+stop
+@enduml

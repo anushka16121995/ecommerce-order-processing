@@ -1,0 +1,39 @@
+@startuml
+title ShopSphere - System architecture
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+actor Customer
+component "Angular storefront :4200" as UI
+package "Spring Boot :8080" {
+ component "REST controllers" as API
+ component "Orders / products / users / feedback" as Core
+ component "Assistant / recommendations / adaptive ranking" as AI
+ component "Embedding sync / Kafka listeners" as Sync
+}
+package Docker {
+ database "MySQL :3307" as M
+ database "PostgreSQL + pgvector :5432" as P
+ queue "Kafka :9092" as K
+ component "Kafka UI :9200" as KU
+}
+component "Ollama :11434" as O
+component "Python ML and evaluation" as ML
+Customer --> UI
+UI --> API : HTTP JSON
+API --> Core
+API --> AI
+API --> Sync
+Core --> M
+Core --> K
+K --> Sync
+Sync --> M
+Sync --> P
+Sync --> O
+AI --> M
+AI --> P
+AI --> O : query embedding
+KU --> K
+ML --> API : fetch / evaluate
+ML --> P : store clusters
+@enduml

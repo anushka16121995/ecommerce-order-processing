@@ -1,0 +1,79 @@
+@startuml
+title ShopSphere - Database ERD
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+left to right direction
+package MySQL {
+ entity users {
+ * id : BIGINT <<PK>>
+ --
+ name : VARCHAR(255)
+ email : VARCHAR(255) UNIQUE
+ }
+ entity products {
+ * id : BIGINT <<PK>>
+ --
+ name : VARCHAR(255)
+ description : VARCHAR(255)
+ price : DECIMAL(10,2)
+ stock_quantity : INT
+ }
+ entity orders {
+ * id : BIGINT <<PK>>
+ --
+ * user_id : BIGINT <<FK>>
+ * created_at : DATETIME(6)
+ * status : ENUM
+ * total_amount : DECIMAL(10,2)
+ }
+ entity order_items {
+ * id : BIGINT <<PK>>
+ --
+ * order_id : BIGINT <<FK>>
+ * product_id : BIGINT <<FK>>
+ * quantity : INT
+ * price_at_purchase : DECIMAL(10,2)
+ }
+ entity product_feedback {
+ * id : BIGINT <<PK>>
+ --
+ * user_id : BIGINT
+ * product_id : BIGINT
+ * feedback_type : VARCHAR(20)
+ * created_at : DATETIME
+ * updated_at : DATETIME
+ UNIQUE(user_id, product_id)
+ }
+ entity "product_embeddings (legacy)" as legacy {
+ * id : BIGINT <<PK>>
+ product_name : VARCHAR(255)
+ }
+ users ||--o{ orders
+ orders ||--o{ order_items
+ products ||--o{ order_items
+ users ||..o{ product_feedback
+ products ||..o{ product_feedback
+}
+package PostgreSQL {
+ entity product_embeddings {
+ * id : BIGINT <<PK>>
+ product_id : BIGINT UNIQUE
+ * product_name : VARCHAR(255)
+ * embedding : VECTOR(768)
+ }
+ entity product_clusters {
+ * product_id : BIGINT <<PK>>
+ * product_name : VARCHAR(255)
+ * cluster_id : INTEGER
+ * cluster_name : VARCHAR(150)
+ * updated_at : TIMESTAMPTZ
+ }
+}
+products ||..o| product_embeddings
+products ||..o| product_clusters
+legend bottom
+ Solid: enforced foreign key
+ Dotted: logical association only
+endlegend
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+title ShopSphere - Customer feedback
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+actor Customer
+participant Angular
+participant "Feedback API" as F
+database MySQL
+participant "Adaptive API" as A
+database PostgreSQL
+Customer -> Angular : Interested / Not interested
+Angular -> F : POST /api/feedback
+F -> MySQL : Validate user and product; upsert preference
+F --> Angular : Saved feedback
+Angular -> A : GET /api/adaptive/users/{userId}
+A -> MySQL : Purchases and preferences
+A -> PostgreSQL : Embeddings and clusters
+A --> Angular : Updated ranked recommendations
+Angular -> A : GET profile
+A --> Angular : Updated preference profile
+Angular --> Customer : Refresh recommendations
+@enduml

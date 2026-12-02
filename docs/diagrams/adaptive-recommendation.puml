@@ -1,0 +1,16 @@
+@startuml
+title ShopSphere - Adaptive recommendation
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+start
+:Read purchases and LIKE / DISLIKE feedback;
+:Load embeddings and cluster assignments;
+:Calculate mean purchase, liked and disliked vectors;
+:Calculate cluster weights: purchase +1, like +2, dislike -2;
+:Clamp negative cluster weights and normalize;
+:Exclude purchased, rated, invalid and unavailable candidates;
+:Calculate score = 0.40H + 0.35L + 0.15C - 0.10D;
+:Sort descending and return top K with reasons;
+stop
+@enduml
