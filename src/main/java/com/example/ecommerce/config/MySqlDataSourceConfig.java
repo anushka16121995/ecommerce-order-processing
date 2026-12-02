@@ -1,3 +1,4 @@
+
 package com.example.ecommerce.config;
 
 import jakarta.persistence.EntityManagerFactory;
@@ -21,7 +22,8 @@ import javax.sql.DataSource;
         basePackages = {
                 "com.example.ecommerce.user",
                 "com.example.ecommerce.product",
-                "com.example.ecommerce.order"
+                "com.example.ecommerce.order",
+                "com.example.ecommerce.feedback"
         },
         entityManagerFactoryRef = "mysqlEntityManagerFactory",
         transactionManagerRef = "mysqlTransactionManager"
@@ -60,7 +62,8 @@ public class MySqlDataSourceConfig {
                 .packages(
                         "com.example.ecommerce.user",
                         "com.example.ecommerce.product",
-                        "com.example.ecommerce.order"
+                        "com.example.ecommerce.order",
+                        "com.example.ecommerce.feedback"
                 )
                 .persistenceUnit("mysql")
                 .build();
