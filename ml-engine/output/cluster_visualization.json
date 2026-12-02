@@ -1,0 +1,912 @@
+[
+  {
+    "productId":4,
+    "productName":"Mechanical Keyboard",
+    "cluster":5,
+    "x":0.4213605721,
+    "y":-0.0033888462
+  },
+  {
+    "productId":1,
+    "productName":"Wireless Headphones Pro",
+    "cluster":8,
+    "x":0.0302011327,
+    "y":-0.4099053934
+  },
+  {
+    "productId":2,
+    "productName":"Laptop Stand",
+    "cluster":0,
+    "x":0.2591751466,
+    "y":0.0773391761
+  },
+  {
+    "productId":5,
+    "productName":"Gaming Monitor",
+    "cluster":6,
+    "x":0.2605752532,
+    "y":-0.1304980009
+  },
+  {
+    "productId":6,
+    "productName":"Portable Bluetooth Speaker",
+    "cluster":8,
+    "x":0.0748733479,
+    "y":-0.4076876833
+  },
+  {
+    "productId":7,
+    "productName":"Basic Desk Lamp",
+    "cluster":7,
+    "x":0.1119470605,
+    "y":0.0345224091
+  },
+  {
+    "productId":8,
+    "productName":"Wireless Gaming Controller",
+    "cluster":6,
+    "x":0.3440492133,
+    "y":-0.1930409156
+  },
+  {
+    "productId":10,
+    "productName":"Wireless Gaming Mouse",
+    "cluster":5,
+    "x":0.3567771196,
+    "y":-0.0831619908
+  },
+  {
+    "productId":12,
+    "productName":"USB-C Wireless Keyboard",
+    "cluster":5,
+    "x":0.3297874964,
+    "y":0.0817474303
+  },
+  {
+    "productId":14,
+    "productName":"Kafka Retry Test Product",
+    "cluster":5,
+    "x":0.068926384,
+    "y":-0.0255901416
+  },
+  {
+    "productId":15,
+    "productName":"Demo Wireless Gaming Headset",
+    "cluster":6,
+    "x":0.2118658513,
+    "y":-0.3361024572
+  },
+  {
+    "productId":16,
+    "productName":"Essential Wireless Headphones",
+    "cluster":8,
+    "x":0.0152998269,
+    "y":-0.2723415102
+  },
+  {
+    "productId":17,
+    "productName":"Plus Noise Cancelling Headphones",
+    "cluster":8,
+    "x":-0.040966171,
+    "y":-0.3360801734
+  },
+  {
+    "productId":18,
+    "productName":"Pro Bluetooth Speaker",
+    "cluster":8,
+    "x":-0.0479077853,
+    "y":-0.4507302828
+  },
+  {
+    "productId":19,
+    "productName":"Elite Studio Headphones",
+    "cluster":8,
+    "x":-0.0271904292,
+    "y":-0.2620007667
+  },
+  {
+    "productId":20,
+    "productName":"Essential Wireless Earbuds",
+    "cluster":8,
+    "x":-0.0068888284,
+    "y":-0.2905106192
+  },
+  {
+    "productId":21,
+    "productName":"Plus Soundbar",
+    "cluster":8,
+    "x":-0.0111927654,
+    "y":-0.3050557952
+  },
+  {
+    "productId":22,
+    "productName":"Pro Portable Speaker",
+    "cluster":8,
+    "x":-0.0662381902,
+    "y":-0.3923943001
+  },
+  {
+    "productId":23,
+    "productName":"Elite USB Microphone",
+    "cluster":8,
+    "x":-0.0263491653,
+    "y":-0.214276849
+  },
+  {
+    "productId":24,
+    "productName":"Essential Gaming Headset",
+    "cluster":6,
+    "x":0.1034611343,
+    "y":-0.260292595
+  },
+  {
+    "productId":25,
+    "productName":"Plus Hi-Fi Earbuds",
+    "cluster":8,
+    "x":-0.0489412106,
+    "y":-0.3359068658
+  },
+  {
+    "productId":26,
+    "productName":"Pro Conference Speaker",
+    "cluster":8,
+    "x":-0.0335106254,
+    "y":-0.430662598
+  },
+  {
+    "productId":27,
+    "productName":"Elite Sports Earbuds",
+    "cluster":8,
+    "x":-0.0278242428,
+    "y":-0.2652566936
+  },
+  {
+    "productId":28,
+    "productName":"Essential Desktop Speakers",
+    "cluster":8,
+    "x":0.1071965822,
+    "y":-0.2685959291
+  },
+  {
+    "productId":29,
+    "productName":"Plus Podcast Microphone",
+    "cluster":8,
+    "x":-0.0436494281,
+    "y":-0.334531347
+  },
+  {
+    "productId":30,
+    "productName":"Pro Over-Ear Headphones",
+    "cluster":8,
+    "x":-0.0392386566,
+    "y":-0.3982674479
+  },
+  {
+    "productId":31,
+    "productName":"Essential Ultrabook Laptop",
+    "cluster":0,
+    "x":0.0721591706,
+    "y":0.2695114509
+  },
+  {
+    "productId":32,
+    "productName":"Plus Gaming Laptop",
+    "cluster":0,
+    "x":0.1334632885,
+    "y":0.184029508
+  },
+  {
+    "productId":33,
+    "productName":"Pro Student Laptop",
+    "cluster":0,
+    "x":0.0233566944,
+    "y":0.063743412
+  },
+  {
+    "productId":34,
+    "productName":"Elite Business Laptop",
+    "cluster":0,
+    "x":0.0798789988,
+    "y":0.2008669436
+  },
+  {
+    "productId":35,
+    "productName":"Essential Convertible Laptop",
+    "cluster":0,
+    "x":0.0989737751,
+    "y":0.2916167358
+  },
+  {
+    "productId":36,
+    "productName":"Plus Android Tablet",
+    "cluster":0,
+    "x":-0.0287441871,
+    "y":0.224421021
+  },
+  {
+    "productId":37,
+    "productName":"Pro Drawing Tablet",
+    "cluster":0,
+    "x":0.0785413611,
+    "y":0.1337257364
+  },
+  {
+    "productId":38,
+    "productName":"Elite Compact Tablet",
+    "cluster":0,
+    "x":0.0393432423,
+    "y":0.2352134968
+  },
+  {
+    "productId":39,
+    "productName":"Essential Laptop Dock",
+    "cluster":0,
+    "x":0.1366770516,
+    "y":0.2472977163
+  },
+  {
+    "productId":40,
+    "productName":"Plus Laptop Stand",
+    "cluster":0,
+    "x":0.0721643115,
+    "y":0.1889998582
+  },
+  {
+    "productId":41,
+    "productName":"Pro USB-C Hub",
+    "cluster":0,
+    "x":0.0501052059,
+    "y":0.0378784791
+  },
+  {
+    "productId":42,
+    "productName":"Elite Portable Monitor",
+    "cluster":0,
+    "x":0.0252190275,
+    "y":0.1754769246
+  },
+  {
+    "productId":43,
+    "productName":"Essential Tablet Keyboard",
+    "cluster":0,
+    "x":0.2346552907,
+    "y":0.239321127
+  },
+  {
+    "productId":44,
+    "productName":"Plus Laptop Sleeve",
+    "cluster":0,
+    "x":0.0794388462,
+    "y":0.2095708594
+  },
+  {
+    "productId":45,
+    "productName":"Pro Laptop Charger",
+    "cluster":0,
+    "x":-0.0346396124,
+    "y":0.0666409958
+  },
+  {
+    "productId":46,
+    "productName":"Essential Mechanical Keyboard",
+    "cluster":5,
+    "x":0.3352290962,
+    "y":0.1544083634
+  },
+  {
+    "productId":47,
+    "productName":"Plus Ergonomic Mouse",
+    "cluster":5,
+    "x":0.3077186449,
+    "y":0.1492617147
+  },
+  {
+    "productId":48,
+    "productName":"Pro Wireless Mouse",
+    "cluster":5,
+    "x":0.2668720336,
+    "y":-0.0017875572
+  },
+  {
+    "productId":49,
+    "productName":"Elite Gaming Mouse",
+    "cluster":5,
+    "x":0.3380124019,
+    "y":0.1491643226
+  },
+  {
+    "productId":50,
+    "productName":"Essential Compact Keyboard",
+    "cluster":5,
+    "x":0.3283592946,
+    "y":0.1495356986
+  },
+  {
+    "productId":51,
+    "productName":"Plus RGB Keyboard",
+    "cluster":5,
+    "x":0.3864023327,
+    "y":0.125147174
+  },
+  {
+    "productId":52,
+    "productName":"Pro Vertical Mouse",
+    "cluster":5,
+    "x":0.2838977846,
+    "y":0.0555933288
+  },
+  {
+    "productId":53,
+    "productName":"Elite Keyboard Mouse Combo",
+    "cluster":5,
+    "x":0.2998706901,
+    "y":0.1458896692
+  },
+  {
+    "productId":54,
+    "productName":"Essential Trackball Mouse",
+    "cluster":5,
+    "x":0.2746974894,
+    "y":0.1588934886
+  },
+  {
+    "productId":55,
+    "productName":"Plus Low Profile Keyboard",
+    "cluster":5,
+    "x":0.3338282044,
+    "y":0.1391884362
+  },
+  {
+    "productId":56,
+    "productName":"Pro Bluetooth Keyboard",
+    "cluster":5,
+    "x":0.2724791382,
+    "y":-0.0822557177
+  },
+  {
+    "productId":57,
+    "productName":"Elite Silent Mouse",
+    "cluster":5,
+    "x":0.2798947985,
+    "y":0.0809824714
+  },
+  {
+    "productId":58,
+    "productName":"Essential Numeric Keypad",
+    "cluster":5,
+    "x":0.3040595259,
+    "y":0.1408787343
+  },
+  {
+    "productId":59,
+    "productName":"Plus Gaming Mouse Pad",
+    "cluster":5,
+    "x":0.3540459395,
+    "y":0.1342885068
+  },
+  {
+    "productId":60,
+    "productName":"Pro Keyboard Wrist Rest",
+    "cluster":5,
+    "x":0.2736995375,
+    "y":0.006335581
+  },
+  {
+    "productId":61,
+    "productName":"Essential Smartphone",
+    "cluster":3,
+    "x":-0.174674139,
+    "y":0.1839608401
+  },
+  {
+    "productId":62,
+    "productName":"Plus Phone Case",
+    "cluster":3,
+    "x":-0.1709434696,
+    "y":0.114866395
+  },
+  {
+    "productId":63,
+    "productName":"Pro Wireless Charger",
+    "cluster":3,
+    "x":-0.21164994,
+    "y":-0.053845196
+  },
+  {
+    "productId":64,
+    "productName":"Elite Power Bank",
+    "cluster":3,
+    "x":-0.1042694239,
+    "y":0.1033629005
+  },
+  {
+    "productId":65,
+    "productName":"Essential Fast Charger",
+    "cluster":3,
+    "x":-0.2218010371,
+    "y":0.1226803215
+  },
+  {
+    "productId":66,
+    "productName":"Plus Magnetic Phone Mount",
+    "cluster":3,
+    "x":-0.1086909023,
+    "y":0.1380702419
+  },
+  {
+    "productId":67,
+    "productName":"Pro USB-C Cable",
+    "cluster":3,
+    "x":-0.1230695858,
+    "y":-0.0520094909
+  },
+  {
+    "productId":68,
+    "productName":"Elite Screen Protector",
+    "cluster":3,
+    "x":-0.144658787,
+    "y":0.0861514554
+  },
+  {
+    "productId":69,
+    "productName":"Essential Phone Tripod",
+    "cluster":3,
+    "x":-0.2063536423,
+    "y":0.1409837406
+  },
+  {
+    "productId":70,
+    "productName":"Plus Charging Station",
+    "cluster":3,
+    "x":-0.1873590258,
+    "y":0.1250119961
+  },
+  {
+    "productId":71,
+    "productName":"Pro Car Charger",
+    "cluster":3,
+    "x":-0.2357723454,
+    "y":-0.0100408377
+  },
+  {
+    "productId":72,
+    "productName":"Elite Phone Grip",
+    "cluster":3,
+    "x":-0.0679624627,
+    "y":0.1300492146
+  },
+  {
+    "productId":73,
+    "productName":"Essential Bluetooth Tracker",
+    "cluster":3,
+    "x":-0.1316352122,
+    "y":0.0266777952
+  },
+  {
+    "productId":74,
+    "productName":"Plus Selfie Stick",
+    "cluster":3,
+    "x":-0.2036817644,
+    "y":0.1432894518
+  },
+  {
+    "productId":75,
+    "productName":"Pro Phone Camera Lens",
+    "cluster":1,
+    "x":-0.3194777371,
+    "y":0.0197546041
+  },
+  {
+    "productId":76,
+    "productName":"Essential Mirrorless Camera",
+    "cluster":1,
+    "x":-0.215134553,
+    "y":0.1771216295
+  },
+  {
+    "productId":77,
+    "productName":"Plus Action Camera",
+    "cluster":1,
+    "x":-0.2283821196,
+    "y":0.153548899
+  },
+  {
+    "productId":78,
+    "productName":"Pro Instant Camera",
+    "cluster":1,
+    "x":-0.2406656066,
+    "y":0.025575604
+  },
+  {
+    "productId":79,
+    "productName":"Elite Digital Camera",
+    "cluster":1,
+    "x":-0.2073180258,
+    "y":0.1740672866
+  },
+  {
+    "productId":80,
+    "productName":"Essential Webcam",
+    "cluster":1,
+    "x":-0.195161023,
+    "y":0.1596597457
+  },
+  {
+    "productId":81,
+    "productName":"Plus Camera Lens",
+    "cluster":1,
+    "x":-0.276652553,
+    "y":0.1732641954
+  },
+  {
+    "productId":82,
+    "productName":"Pro Camera Tripod",
+    "cluster":1,
+    "x":-0.2407123915,
+    "y":0.0323405118
+  },
+  {
+    "productId":83,
+    "productName":"Elite Ring Light",
+    "cluster":1,
+    "x":-0.2126278854,
+    "y":0.0835829714
+  },
+  {
+    "productId":84,
+    "productName":"Essential Camera Bag",
+    "cluster":1,
+    "x":-0.2391136082,
+    "y":0.1877718909
+  },
+  {
+    "productId":85,
+    "productName":"Plus Memory Card",
+    "cluster":1,
+    "x":-0.2057938365,
+    "y":0.1871219319
+  },
+  {
+    "productId":86,
+    "productName":"Pro Camera Stabilizer",
+    "cluster":1,
+    "x":-0.2091320477,
+    "y":0.0043731526
+  },
+  {
+    "productId":87,
+    "productName":"Elite Camera Flash",
+    "cluster":1,
+    "x":-0.2417746409,
+    "y":0.1106969397
+  },
+  {
+    "productId":88,
+    "productName":"Essential Video Light",
+    "cluster":1,
+    "x":-0.1856927238,
+    "y":0.1146084929
+  },
+  {
+    "productId":89,
+    "productName":"Plus Camera Battery",
+    "cluster":1,
+    "x":-0.2821195931,
+    "y":0.1837508911
+  },
+  {
+    "productId":90,
+    "productName":"Pro Lens Filter",
+    "cluster":1,
+    "x":-0.2617113869,
+    "y":-0.0700404298
+  },
+  {
+    "productId":91,
+    "productName":"Essential Gaming Controller",
+    "cluster":6,
+    "x":0.1940545749,
+    "y":0.0357638942
+  },
+  {
+    "productId":92,
+    "productName":"Plus Gaming Monitor",
+    "cluster":6,
+    "x":0.1239098007,
+    "y":0.0239002659
+  },
+  {
+    "productId":93,
+    "productName":"Pro Gaming Keyboard",
+    "cluster":6,
+    "x":0.2740307902,
+    "y":-0.0777592199
+  },
+  {
+    "productId":94,
+    "productName":"Essential Gaming Chair",
+    "cluster":6,
+    "x":0.2042840721,
+    "y":0.0204934176
+  },
+  {
+    "productId":95,
+    "productName":"Plus Gaming Headset",
+    "cluster":6,
+    "x":0.0979862167,
+    "y":-0.0659693728
+  },
+  {
+    "productId":96,
+    "productName":"Pro RGB Desk Light",
+    "cluster":6,
+    "x":0.166257708,
+    "y":-0.0769449551
+  },
+  {
+    "productId":97,
+    "productName":"Elite Console Dock",
+    "cluster":6,
+    "x":0.1966327785,
+    "y":0.0260172356
+  },
+  {
+    "productId":98,
+    "productName":"Essential Controller Charging Stand",
+    "cluster":6,
+    "x":0.1106677609,
+    "y":0.0333667457
+  },
+  {
+    "productId":99,
+    "productName":"Plus Gaming Desk Mat",
+    "cluster":6,
+    "x":0.2274084693,
+    "y":0.0567011995
+  },
+  {
+    "productId":100,
+    "productName":"Pro Streaming Capture Card",
+    "cluster":6,
+    "x":0.0170629485,
+    "y":-0.1736013165
+  },
+  {
+    "productId":101,
+    "productName":"Elite Gaming Microphone",
+    "cluster":6,
+    "x":0.1273190792,
+    "y":-0.2076330975
+  },
+  {
+    "productId":102,
+    "productName":"Essential VR Headset Strap",
+    "cluster":6,
+    "x":0.0703561372,
+    "y":-0.0518144661
+  },
+  {
+    "productId":103,
+    "productName":"Plus Console Storage Case",
+    "cluster":6,
+    "x":0.1503193645,
+    "y":0.0162915317
+  },
+  {
+    "productId":104,
+    "productName":"Pro Gaming Speaker",
+    "cluster":6,
+    "x":0.149972265,
+    "y":-0.3242551761
+  },
+  {
+    "productId":105,
+    "productName":"Essential Smart Bulb",
+    "cluster":4,
+    "x":-0.1751706918,
+    "y":0.0148001152
+  },
+  {
+    "productId":106,
+    "productName":"Plus Smart Plug",
+    "cluster":4,
+    "x":-0.1573464489,
+    "y":0.0145834444
+  },
+  {
+    "productId":107,
+    "productName":"Pro Security Camera",
+    "cluster":4,
+    "x":-0.2464656215,
+    "y":-0.044221741
+  },
+  {
+    "productId":108,
+    "productName":"Elite Smart Doorbell",
+    "cluster":4,
+    "x":-0.1110928257,
+    "y":-0.0466680109
+  },
+  {
+    "productId":109,
+    "productName":"Essential Smart Thermostat",
+    "cluster":4,
+    "x":-0.1406251915,
+    "y":0.0850104144
+  },
+  {
+    "productId":110,
+    "productName":"Plus Wi-Fi Router",
+    "cluster":4,
+    "x":-0.1115798484,
+    "y":0.0157638283
+  },
+  {
+    "productId":111,
+    "productName":"Pro Smart Speaker",
+    "cluster":4,
+    "x":-0.1212871427,
+    "y":-0.3032759699
+  },
+  {
+    "productId":112,
+    "productName":"Elite Smart Light Strip",
+    "cluster":4,
+    "x":-0.1726250125,
+    "y":0.0650757962
+  },
+  {
+    "productId":113,
+    "productName":"Essential Smart Sensor",
+    "cluster":4,
+    "x":-0.1886709727,
+    "y":0.0804910249
+  },
+  {
+    "productId":114,
+    "productName":"Plus Smart Lock",
+    "cluster":4,
+    "x":-0.1069409327,
+    "y":0.0866230164
+  },
+  {
+    "productId":115,
+    "productName":"Pro Robot Vacuum",
+    "cluster":4,
+    "x":-0.1485716169,
+    "y":-0.0975865255
+  },
+  {
+    "productId":116,
+    "productName":"Elite Smart Display",
+    "cluster":4,
+    "x":-0.1166651828,
+    "y":0.0596534022
+  },
+  {
+    "productId":117,
+    "productName":"Essential Smart Switch",
+    "cluster":4,
+    "x":-0.0628612206,
+    "y":0.0777258921
+  },
+  {
+    "productId":118,
+    "productName":"Plus Home Hub",
+    "cluster":4,
+    "x":-0.1175834301,
+    "y":0.066863445
+  },
+  {
+    "productId":119,
+    "productName":"Pro Air Quality Monitor",
+    "cluster":4,
+    "x":-0.1429444199,
+    "y":-0.1044851409
+  },
+  {
+    "productId":120,
+    "productName":"Essential Fitness Tracker",
+    "cluster":2,
+    "x":-0.1280133296,
+    "y":0.0895313432
+  },
+  {
+    "productId":121,
+    "productName":"Plus Smartwatch",
+    "cluster":2,
+    "x":-0.1766345568,
+    "y":0.0387263949
+  },
+  {
+    "productId":122,
+    "productName":"Pro Running Earbuds",
+    "cluster":2,
+    "x":-0.1370333581,
+    "y":-0.2663272047
+  },
+  {
+    "productId":123,
+    "productName":"Elite Heart Rate Monitor",
+    "cluster":2,
+    "x":-0.0999535332,
+    "y":-0.0090154708
+  },
+  {
+    "productId":124,
+    "productName":"Essential Smart Scale",
+    "cluster":2,
+    "x":-0.139319019,
+    "y":0.0920812192
+  },
+  {
+    "productId":125,
+    "productName":"Plus Sports Watch",
+    "cluster":2,
+    "x":-0.1020901863,
+    "y":0.0310028851
+  },
+  {
+    "productId":126,
+    "productName":"Pro Fitness Band",
+    "cluster":2,
+    "x":-0.1650124724,
+    "y":-0.1528971469
+  },
+  {
+    "productId":127,
+    "productName":"Elite Workout Timer",
+    "cluster":2,
+    "x":-0.1055927793,
+    "y":0.0084899094
+  },
+  {
+    "productId":128,
+    "productName":"Essential Cycling Computer",
+    "cluster":2,
+    "x":-0.0062988501,
+    "y":0.1548793309
+  },
+  {
+    "productId":129,
+    "productName":"Plus Activity Tracker",
+    "cluster":2,
+    "x":-0.1336006672,
+    "y":0.044000936
+  },
+  {
+    "productId":130,
+    "productName":"Pro Smart Jump Rope",
+    "cluster":2,
+    "x":-0.1610959364,
+    "y":-0.101993407
+  },
+  {
+    "productId":131,
+    "productName":"Elite Yoga Timer",
+    "cluster":2,
+    "x":-0.1336081927,
+    "y":0.0442238639
+  },
+  {
+    "productId":132,
+    "productName":"Essential Sleep Tracker",
+    "cluster":2,
+    "x":-0.1163840476,
+    "y":0.0508078374
+  },
+  {
+    "productId":133,
+    "productName":"Plus Waterproof Earbuds",
+    "cluster":2,
+    "x":-0.1205990137,
+    "y":-0.1701063232
+  },
+  {
+    "productId":134,
+    "productName":"Pro GPS Watch",
+    "cluster":2,
+    "x":-0.1858619944,
+    "y":-0.0358892828
+  }
+]

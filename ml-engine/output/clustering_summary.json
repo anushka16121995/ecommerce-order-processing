@@ -1,0 +1,8 @@
+{
+  "totalProducts": 130,
+  "embeddingDimensions": 768,
+  "algorithm": "K-Means",
+  "selectedClusters": 9,
+  "silhouetteScore": 0.16529476065492915,
+  "pcaExplainedVariance": 0.18231243337708858
+}

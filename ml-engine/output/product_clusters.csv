@@ -1,0 +1,131 @@
+productId,productName,cluster
+4,Mechanical Keyboard,5
+1,Wireless Headphones Pro,8
+2,Laptop Stand,0
+5,Gaming Monitor,6
+6,Portable Bluetooth Speaker,8
+7,Basic Desk Lamp,7
+8,Wireless Gaming Controller,6
+10,Wireless Gaming Mouse,5
+12,USB-C Wireless Keyboard,5
+14,Kafka Retry Test Product,5
+15,Demo Wireless Gaming Headset,6
+16,Essential Wireless Headphones,8
+17,Plus Noise Cancelling Headphones,8
+18,Pro Bluetooth Speaker,8
+19,Elite Studio Headphones,8
+20,Essential Wireless Earbuds,8
+21,Plus Soundbar,8
+22,Pro Portable Speaker,8
+23,Elite USB Microphone,8
+24,Essential Gaming Headset,6
+25,Plus Hi-Fi Earbuds,8
+26,Pro Conference Speaker,8
+27,Elite Sports Earbuds,8
+28,Essential Desktop Speakers,8
+29,Plus Podcast Microphone,8
+30,Pro Over-Ear Headphones,8
+31,Essential Ultrabook Laptop,0
+32,Plus Gaming Laptop,0
+33,Pro Student Laptop,0
+34,Elite Business Laptop,0
+35,Essential Convertible Laptop,0
+36,Plus Android Tablet,0
+37,Pro Drawing Tablet,0
+38,Elite Compact Tablet,0
+39,Essential Laptop Dock,0
+40,Plus Laptop Stand,0
+41,Pro USB-C Hub,0
+42,Elite Portable Monitor,0
+43,Essential Tablet Keyboard,0
+44,Plus Laptop Sleeve,0
+45,Pro Laptop Charger,0
+46,Essential Mechanical Keyboard,5
+47,Plus Ergonomic Mouse,5
+48,Pro Wireless Mouse,5
+49,Elite Gaming Mouse,5
+50,Essential Compact Keyboard,5
+51,Plus RGB Keyboard,5
+52,Pro Vertical Mouse,5
+53,Elite Keyboard Mouse Combo,5
+54,Essential Trackball Mouse,5
+55,Plus Low Profile Keyboard,5
+56,Pro Bluetooth Keyboard,5
+57,Elite Silent Mouse,5
+58,Essential Numeric Keypad,5
+59,Plus Gaming Mouse Pad,5
+60,Pro Keyboard Wrist Rest,5
+61,Essential Smartphone,3
+62,Plus Phone Case,3
+63,Pro Wireless Charger,3
+64,Elite Power Bank,3
+65,Essential Fast Charger,3
+66,Plus Magnetic Phone Mount,3
+67,Pro USB-C Cable,3
+68,Elite Screen Protector,3
+69,Essential Phone Tripod,3
+70,Plus Charging Station,3
+71,Pro Car Charger,3
+72,Elite Phone Grip,3
+73,Essential Bluetooth Tracker,3
+74,Plus Selfie Stick,3
+75,Pro Phone Camera Lens,1
+76,Essential Mirrorless Camera,1
+77,Plus Action Camera,1
+78,Pro Instant Camera,1
+79,Elite Digital Camera,1
+80,Essential Webcam,1
+81,Plus Camera Lens,1
+82,Pro Camera Tripod,1
+83,Elite Ring Light,1
+84,Essential Camera Bag,1
+85,Plus Memory Card,1
+86,Pro Camera Stabilizer,1
+87,Elite Camera Flash,1
+88,Essential Video Light,1
+89,Plus Camera Battery,1
+90,Pro Lens Filter,1
+91,Essential Gaming Controller,6
+92,Plus Gaming Monitor,6
+93,Pro Gaming Keyboard,6
+94,Essential Gaming Chair,6
+95,Plus Gaming Headset,6
+96,Pro RGB Desk Light,6
+97,Elite Console Dock,6
+98,Essential Controller Charging Stand,6
+99,Plus Gaming Desk Mat,6
+100,Pro Streaming Capture Card,6
+101,Elite Gaming Microphone,6
+102,Essential VR Headset Strap,6
+103,Plus Console Storage Case,6
+104,Pro Gaming Speaker,6
+105,Essential Smart Bulb,4
+106,Plus Smart Plug,4
+107,Pro Security Camera,4
+108,Elite Smart Doorbell,4
+109,Essential Smart Thermostat,4
+110,Plus Wi-Fi Router,4
+111,Pro Smart Speaker,4
+112,Elite Smart Light Strip,4
+113,Essential Smart Sensor,4
+114,Plus Smart Lock,4
+115,Pro Robot Vacuum,4
+116,Elite Smart Display,4
+117,Essential Smart Switch,4
+118,Plus Home Hub,4
+119,Pro Air Quality Monitor,4
+120,Essential Fitness Tracker,2
+121,Plus Smartwatch,2
+122,Pro Running Earbuds,2
+123,Elite Heart Rate Monitor,2
+124,Essential Smart Scale,2
+125,Plus Sports Watch,2
+126,Pro Fitness Band,2
+127,Elite Workout Timer,2
+128,Essential Cycling Computer,2
+129,Plus Activity Tracker,2
+130,Pro Smart Jump Rope,2
+131,Elite Yoga Timer,2
+132,Essential Sleep Tracker,2
+133,Plus Waterproof Earbuds,2
+134,Pro GPS Watch,2
